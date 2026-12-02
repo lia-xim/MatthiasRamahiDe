@@ -14,7 +14,7 @@ import { getLegacyRedirectTarget } from '../../lib/adoptedRoutes'
 import { versionStaticAssetUrl } from '../../lib/cache'
 import { renderJournalBodyHtml } from '../../lib/journalMarkdown'
 import { imageDimensions, imageDisplayUrl, toAbsoluteSiteUrl, toDisplayAssetUrl, toRootRelativeHref } from '../../lib/payload'
-import { breadcrumbJsonLd, faqJsonLd, type JsonLd } from '../../lib/seo'
+import { breadcrumbJsonLd, faqJsonLd, imageLicenseMetadata, type JsonLd } from '../../lib/seo'
 import { journalIndexPath, journalTopics } from '../../lib/journalIndexRoutes'
 import { journalStageImage } from '../../lib/journalStageImage'
 
@@ -192,8 +192,10 @@ const jsonLd = [
     image: {
       '@type': 'ImageObject',
       url: toAbsoluteSiteUrl(heroWideUrl),
+      contentUrl: toAbsoluteSiteUrl(heroWideUrl),
       ...(heroWideDims.width ? { width: heroWideDims.width } : {}),
       ...(heroWideDims.height ? { height: heroWideDims.height } : {}),
+      ...imageLicenseMetadata(),
     },
     datePublished: article.publishedAt || `${article.dateTime}T09:00:00+02:00`,
     dateModified: article.updatedAt || article.publishedAt || `${article.dateTime}T09:00:00+02:00`,

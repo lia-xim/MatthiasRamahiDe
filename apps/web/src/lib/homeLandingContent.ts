@@ -7,6 +7,7 @@
 import contactSheetData from '../data/homeContactSheet.json'
 import { localResponsiveImage } from '../data/localResponsiveThumbs'
 import { imageDisplayUrl, imageSrcset, type PayloadDoc, type PayloadMedia } from './payload'
+import { imageLicenseMetadata } from './seo'
 import { resolveTinaMediaRef } from './tinaMedia'
 
 // --- „Wofür brauchst du Bilder?“ — Wegweiser zu den Intent-Seiten ---
@@ -244,6 +245,7 @@ const SITE = 'https://matthiasramahi.de'
 const absolute = (url: string) => new URL(url, SITE).href
 
 export function contactSheetJsonLd(strips: ContactStrip[]) {
+  const licenseMetadata = imageLicenseMetadata()
   const images = strips.flatMap((strip) =>
     strip.frames.map((frame) => ({
       '@type': 'ImageObject',
@@ -253,9 +255,7 @@ export function contactSheetJsonLd(strips: ContactStrip[]) {
       ...(frame.caption ? { caption: frame.caption } : {}),
       width: frame.width,
       height: frame.height,
-      creator: { '@id': `${SITE}/#person` },
-      creditText: 'Matthias Ramahi',
-      copyrightNotice: '© Matthias Ramahi',
+      ...licenseMetadata,
     })),
   )
   if (!images.length) return null

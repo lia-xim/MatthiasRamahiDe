@@ -10,10 +10,12 @@ type Props = {
   /** Pillar-Seite der Familie; Beiträge anderer Cluster, die explizit dorthin verlinken, werden ergänzt. */
   familyHref: string
   limit?: number
+  /** Optionale Journal-Dateinamen (z. B. "blog-automobilfotografie-im-regen.html"), die garantiert angezeigt werden. */
+  pinnedFiles?: string[]
   scopeLabel: string
 }
 
-const { clusters, familyHref, limit = 3, scopeLabel } = Astro.props as Props
+const { clusters, familyHref, limit = 3, pinnedFiles = [], scopeLabel } = Astro.props as Props
 
 const canonicalFile = (href: string) => {
   let current = href.replace(/^\/+/, '').split(/[?#]/)[0].toLowerCase()
@@ -34,7 +36,16 @@ const normalizedFamilyHref = canonicalFile(familyHref)
 const cardByHref = new Map(getPublicJournalCards().map((card) => [card.href.replace(/^\/+/, ''), card]))
 
 // Cluster in der übergebenen Reihenfolge, danach themenübergreifende Beiträge, die auf diese Familie verweisen.
-const articles = getPublicJournalArticles()
+const publicArticles = getPublicJournalArticles()
+const pinnedSet = new Set(pinnedFiles.map((file) => canonicalFile(file)).filter(Boolean))
+const pinnedArticles = pinnedFiles
+  .map((file) => canonicalFile(file))
+  .map((normalized) => publicArticles.find((article) => canonicalFile(article.legacyFile) === normalized))
+  .filter((article): article is (typeof publicArticles)[number] => Boolean(article))
+  .slice(0, limit)
+
+const rankedArticles = publicArticles
+  .filter((article) => !pinnedSet.has(canonicalFile(article.legacyFile)))
   .map((article) => ({
     article,
     rank: clusters.includes(article.cluster)
@@ -45,8 +56,10 @@ const articles = getPublicJournalArticles()
   }))
   .filter(({ rank }) => rank >= 0)
   .sort((left, right) => left.rank - right.rank || right.article.dateTime.localeCompare(left.article.dateTime))
-  .slice(0, limit)
-  .map(({ article }) => {
+  .slice(0, Math.max(0, limit - pinnedArticles.length))
+  .map(({ article }) => article)
+
+const articles = [...rankedArticles, ...pinnedArticles].map((article) => {
     const card = cardByHref.get(article.legacyFile)
     const raw = card?.image || article.heroImage
     const width = card?.width || 1600

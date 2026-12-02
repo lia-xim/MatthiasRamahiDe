@@ -149,6 +149,15 @@ const decodeEntities = (value?: string) => {
   return text
 }
 
+// Bulk-migration timestamps stamped across dozens of documents in one batch are
+// not meaningful per-page content modifications; fall back to publishedAt or omit
+// <lastmod> per Google's Sitemap guidelines.
+const bulkMigrationUpdatedAt = new Set([
+  '2026-11-24T09:00:00.000Z',
+  '2026-11-24T09:05:00.000Z',
+  '2026-11-24T09:15:00.000Z',
+])
+
 const dateOnly = (value?: string | number | Date) => {
   if (!value) return undefined
   const date = new Date(value)
@@ -156,6 +165,11 @@ const dateOnly = (value?: string | number | Date) => {
   const now = new Date()
   const clamped = date.getTime() > now.getTime() ? now : date
   return clamped.toISOString().slice(0, 10)
+}
+
+const effectiveLastmod = (updatedAt?: string, publishedAt?: string) => {
+  const realUpdatedAt = updatedAt && !bulkMigrationUpdatedAt.has(updatedAt.trim()) ? updatedAt : undefined
+  return dateOnly(realUpdatedAt || publishedAt)
 }
 
 const legacyUrlForFile = (file: string) => (file === 'index.html' ? '/' : `/${file}`)
@@ -298,11 +312,13 @@ export async function nativeRouteSitemapEntries(section?: SitemapSection): Promi
         title: decodeEntities(chrome.title || 'Matthias Ramahi Fotografie'),
       }))
 
+    const journalLastmod = journalArticle
+      ? effectiveLastmod(journalArticle.updatedAt, journalArticle.publishedAt)
+      : undefined
+
     entries.push({
       loc: toAbsoluteSiteUrl(legacyUrlForFile(file)),
-      ...(journalArticle && dateOnly(journalArticle.updatedAt || journalArticle.publishedAt)
-        ? { lastmod: dateOnly(journalArticle.updatedAt || journalArticle.publishedAt) }
-        : {}),
+      ...(journalLastmod ? { lastmod: journalLastmod } : {}),
       images,
     })
   }
@@ -330,9 +346,10 @@ export async function cmsSitemapEntries(section?: SitemapSection): Promise<Sitem
         if (isRedirectPageLoc(loc) || isExcludedSitemapLoc(loc)) return
         if (section && sectionForSitemapLoc(loc, collectionSection) !== section) return
 
+        const lastmod = effectiveLastmod(doc.updatedAt, doc.publishedAt)
         entries.push({
           loc: toAbsoluteSiteUrl(loc),
-          lastmod: dateOnly(doc.updatedAt || doc.publishedAt),
+          ...(lastmod ? { lastmod } : {}),
           images: collectCmsImages(doc),
         })
       })

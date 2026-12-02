@@ -63,12 +63,12 @@ const resolveCanonicalHref = (rawHref?: string | null) => {
 }
 
 const topicPillarMap: Record<string, { href: string; label: string }> = {
-  automotive: { href: resolveCanonicalHref('/automobil-fotografie.html') || '/autofotografie.html', label: 'Zur Automobilfotografie' },
+  automotive: { href: '/autofotografie.html', label: 'Zur Automobilfotografie' },
   sportwagen: { href: resolveCanonicalHref('/sportwagen-fotografie.html') || '/sportwagen-fotografie.html', label: 'Zur Sportwagenfotografie' },
   oldtimer: { href: resolveCanonicalHref('/oldtimer-fotografie.html') || '/oldtimer-fotografie.html', label: 'Zur Oldtimerfotografie' },
   motorrad: { href: resolveCanonicalHref('/motorrad-fotografie.html') || '/motorrad-fotografie.html', label: 'Zur Motorradfotografie' },
   portrait: { href: resolveCanonicalHref('/portraitfotografie.html') || '/portraitfotografie.html', label: 'Zur Portraitfotografie' },
-  prozess: { href: resolveCanonicalHref('/fotografie.html') || '/fotografie.html', label: 'Alle Fotografie-Bereiche' },
+  prozess: { href: '/', label: 'Alle Fotografie-Bereiche' },
   print: { href: resolveCanonicalHref('/landschaftsfotografie.html') || '/landschaftsfotografie.html', label: 'Zu Landschaft & Fine-Art-Prints' },
 }
 const activeTopicPillar = topic ? topicPillarMap[topic.filter] : null

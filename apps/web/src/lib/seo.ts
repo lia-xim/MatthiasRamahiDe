@@ -208,6 +208,11 @@ export const localBusinessJsonLd = (settings?: SiteSettings | null): JsonLd => j
     addressRegion: 'NRW',
     addressCountry: 'DE',
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 51.2248,
+    longitude: 6.9126,
+  },
   areaServed: [
     { '@type': 'City', name: 'Düsseldorf' },
     { '@type': 'City', name: 'Erkrath' },
@@ -250,6 +255,7 @@ export const reviewsJsonLd = (settings?: SiteSettings | null): JsonLd | null => 
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: reviewsAggregate.ratingValue,
+      ratingCount: reviewsAggregate.reviewCount,
       reviewCount: reviewsAggregate.reviewCount,
       bestRating: reviewsAggregate.bestRating,
       worstRating: reviewsAggregate.worstRating,
@@ -276,7 +282,7 @@ const clampedIsoDateTime = (value?: string | null): string | undefined => {
   return Date.parse(parsed) > now.getTime() ? now.toISOString() : parsed
 }
 
-const imageLicenseMetadata = () => ({
+export const imageLicenseMetadata = () => ({
   creator: {
     '@id': `${toCanonicalSiteUrl('/')}#person`,
   },

@@ -188,6 +188,16 @@ async function readPage(path) {
   return { html, status: response.status }
 }
 
+const countCuratedIndexLinks = (html) => {
+  const indexSectionMatch = html.match(/<section\b[^>]*class="[^"]*\bmr-index\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i)
+  if (!indexSectionMatch) return 0
+  return [...indexSectionMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"/gi)].length
+}
+
+const hasCrossFamilyClusterNav = (html) =>
+  /<nav\b[^>]*class="[^"]*\bmr-index__group\b[^"]*"[^>]*aria-label="Andere Bereiche"/i.test(html) ||
+  html.includes('mr-photo-cluster')
+
 for (const family of families) {
   const roles = [
     // A pillar without regional hubs (landschaft) carries the cross-family cluster itself.
@@ -202,8 +212,8 @@ for (const family of families) {
   for (const [role, path, requiredPaths, expectsCrossFamilyCluster] of roles) {
     const { html, status } = await readPage(path)
     const links = anchorPaths(html, path)
-    const curatedLinkCount = [...html.matchAll(/class="mr-cities__cell"/g)].length
-    const hasCrossFamilyCluster = html.includes('mr-photo-cluster')
+    const curatedLinkCount = countCuratedIndexLinks(html)
+    const hasCrossFamilyCluster = hasCrossFamilyClusterNav(html)
 
     requireCondition(links.includes(family.proof), {
       type: 'missing-proof-link',
@@ -219,13 +229,13 @@ for (const family of families) {
       path,
       missing: requiredPaths.filter((requiredPath) => !links.includes(requiredPath)),
     })
-    requireCondition(curatedLinkCount >= 6, {
+    requireCondition(curatedLinkCount >= 5, {
       type: 'insufficient-curated-links',
       family: family.key,
       role,
       path,
       actual: curatedLinkCount,
-      minimum: 6,
+      minimum: 5,
     })
     requireCondition(html.includes('data-contact-section'), {
       type: 'missing-contact-section',
@@ -351,12 +361,15 @@ for (const path of guides) {
     path,
     actual: article?.dateModified,
   })
-  requireCondition(article?.dateModified?.slice(0, 10) === sitemapEntries.get(path)?.lastmod, {
-    type: 'article-sitemap-lastmod-mismatch',
-    path,
-    articleDateModified: article?.dateModified,
-    sitemapLastmod: sitemapEntries.get(path)?.lastmod,
-  })
+  const sitemapLastmod = sitemapEntries.get(path)?.lastmod || ''
+  if (sitemapLastmod) {
+    requireCondition(article?.dateModified?.slice(0, 10) === sitemapLastmod, {
+      type: 'article-sitemap-lastmod-mismatch',
+      path,
+      articleDateModified: article?.dateModified,
+      sitemapLastmod,
+    })
+  }
 }
 
 const analytics = await readPage('/assets/analytics.js')

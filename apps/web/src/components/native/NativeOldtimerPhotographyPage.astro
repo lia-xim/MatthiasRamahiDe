@@ -453,10 +453,10 @@ const {
             {avifSrcset ? (
               <picture>
                 <source type="image/avif" srcset={avifSrcset} sizes={index === 0 || index === 5 ? '(max-width: 900px) 94vw, 58vw' : '(max-width: 900px) 48vw, 33vw'} />
-                <img data-src={image} src={image} srcset={srcset || undefined} sizes={srcset ? (index === 0 || index === 5 ? '(max-width: 900px) 94vw, 58vw' : '(max-width: 900px) 48vw, 33vw') : undefined} data-full={full} loading={index < 4 ? 'eager' : 'lazy'} fetchpriority={index < 4 ? 'low' : undefined} alt={alt} width={width} height={height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[index], 'image')} />
+                <img src={image} srcset={srcset || undefined} sizes={srcset ? (index === 0 || index === 5 ? '(max-width: 900px) 94vw, 58vw' : '(max-width: 900px) 48vw, 33vw') : undefined} data-full={full} loading={index < 4 ? 'eager' : 'lazy'} fetchpriority={index < 4 ? 'low' : undefined} alt={alt} width={width} height={height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[index], 'image')} />
               </picture>
             ) : (
-              <img data-src={image} src={image} srcset={srcset || undefined} sizes={srcset ? (index === 0 || index === 5 ? '(max-width: 900px) 94vw, 58vw' : '(max-width: 900px) 48vw, 33vw') : undefined} data-full={full} loading={index < 4 ? 'eager' : 'lazy'} fetchpriority={index < 4 ? 'low' : undefined} alt={alt} width={width} height={height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[index], 'image')} />
+              <img src={image} srcset={srcset || undefined} sizes={srcset ? (index === 0 || index === 5 ? '(max-width: 900px) 94vw, 58vw' : '(max-width: 900px) 48vw, 33vw') : undefined} data-full={full} loading={index < 4 ? 'eager' : 'lazy'} fetchpriority={index < 4 ? 'low' : undefined} alt={alt} width={width} height={height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[index], 'image')} />
             )}
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
           </button>
@@ -556,7 +556,7 @@ const {
         <div class="rl-grid">
           {inheritedRelatedAreas.map((area, index) => (
             <a class="rl-card" href={area.href}>
-              <img data-src={area.image} src={area.image} srcset={area.srcset || undefined} sizes={area.srcset ? '(max-width: 900px) 82vw, 24vw' : undefined} loading="lazy" alt={area.alt} width={area.width} height={area.height} decoding="async" {...tinaAttrs(doc?.relatedSection?.items?.[index], 'image')} />
+              <img src={area.image} srcset={area.srcset || undefined} sizes={area.srcset ? '(max-width: 900px) 82vw, 24vw' : undefined} loading="lazy" alt={area.alt} width={area.width} height={area.height} decoding="async" {...tinaAttrs(doc?.relatedSection?.items?.[index], 'image')} />
               <div class="overlay"></div>
               <div class="content"><div><strong {...tinaAttrs(doc?.relatedSection?.items?.[index], 'title')}>{area.title}</strong></div><span class="arrow">→</span></div>
             </a>

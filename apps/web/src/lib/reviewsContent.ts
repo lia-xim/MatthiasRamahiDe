@@ -22,28 +22,44 @@ export type Review = {
   author: string
   /** Sternebewertung 1–5 (deine sind alle 5) */
   rating: number
-  /** Wortlaut der Rezension */
-  text: string
-  /** Datum als "YYYY-MM" oder "YYYY-MM-DD" (für datePublished) */
-  date: string
+  /** Optionaler Wortlaut der Rezension (leer bei reinen Sternebewertungen) */
+  text?: string
+  /** Optionales Datum als "YYYY-MM" oder "YYYY-MM-DD" (nur setzen, wenn exakt bekannt, für datePublished) */
+  date?: string
+  /** Optionales lesbares Datumslabel aus Google, z. B. "vor einem Jahr" */
+  dateLabel?: string
   /** Optional: Ort des Kunden, z. B. "Düsseldorf" */
   location?: string
   /** Quelle der Bewertung, Default "Google" */
   source?: string
 }
 
-// === HIER die 5 echten Google-Rezensionen eintragen ===========================
-// Beispielzeile (auskommentiert) zeigt das Format:
-// {
-//   author: 'Sebastian K.',
-//   rating: 5,
-//   text: 'Absolut professionelles Shooting, die Bilder sind ein Traum …',
-//   date: '2025-04',
-//   location: 'Düsseldorf',
-//   source: 'Google',
-// },
+// === Echte, verifizierte Google-Rezensionen ==================================
 export const reviews: Review[] = [
-  // <- noch leer: warten auf den echten Wortlaut der 5 Bewertungen
+  {
+    author: 'M. M.',
+    rating: 5,
+    text: 'Matthias hat von uns unheimlich schöne Fotos geschossen. Er war geduldig, hat sich Zeit gelassen und uns die Möglichkeit gegeben, unsere Wünsche einfließen zu …',
+    dateLabel: 'vor einem Jahr',
+    source: 'Google',
+  },
+  {
+    author: 'Tralalelo Tralala Oder',
+    rating: 5,
+    text: 'Ich habe Herrn Ramahi für ein Familien-Fotoshooting im letzten Herbst engagiert – es war ein Geschenk zum Geburtstag meiner Mutter. Vom ersten Kontakt bis zur finalen Übergabe der Bilder war alles absolut professionell und gleichzeitig herzlich.',
+    source: 'Google',
+  },
+  {
+    author: 'Sara M.',
+    rating: 5,
+    text: 'Wer auf der Suche nach hochwertiger und authentischer Fotografie ist, sollte sich diese Seite auf jeden Fall ansehen. Man merkt, dass hier nicht einfach nur „geknipst“ wird, sondern mit echter Leidenschaft fotografiert wird. Absolute Empfehlung :)',
+    source: 'Google',
+  },
+  {
+    author: 'Kim Marie Borger',
+    rating: 5,
+    source: 'Google',
+  },
 ]
 // =============================================================================
 

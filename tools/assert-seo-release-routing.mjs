@@ -174,10 +174,13 @@ async function collectRouteModel() {
   const noIndexFiles = new Set([
     'datenschutz.html',
     'impressum.html',
-    'keyword-datenbank-seo.html',
-    'webdesign-seo-duesseldorf.html',
-    'werbetechnik-duesseldorf.html',
   ])
+  // Matthias's own business branches under the personal brand root stay indexed (200, index, follow, sitemap-services.xml).
+  const indexedServiceBranchPaths = [
+    '/keyword-datenbank-seo.html',
+    '/webdesign-seo-duesseldorf.html',
+    '/werbetechnik-duesseldorf.html',
+  ]
   const expectedSitemapPaths = [...routeModelFiles]
     .filter((file) => !redirectFiles.has(file))
     .filter((file) => !unpublishedJournalFiles.has(file))
@@ -194,6 +197,7 @@ async function collectRouteModel() {
   return {
     expectedSitemapPaths,
     forbiddenSitemapPaths,
+    indexedServiceBranchPaths,
     redirectEntries,
     pathRedirectEntries,
   }
@@ -221,6 +225,7 @@ async function auditSitemaps(expectedSitemapPaths, forbiddenSitemapPaths) {
   }
 
   const pagePaths = new Set()
+  const servicesSitemapPaths = new Set()
   for (const sitemapPath of sitemapPaths.filter((file) => file.endsWith('.xml'))) {
     const { response: sitemapResponse, text: sitemapXml } = await fetchText(sitemapPath)
     if (sitemapResponse.status !== 200) {
@@ -234,7 +239,9 @@ async function auditSitemaps(expectedSitemapPaths, forbiddenSitemapPaths) {
         const parsed = new URL(loc)
         if (parsed.pathname.endsWith('.xml')) continue
         if (parsed.origin !== productionOrigin) failures.push(`${sitemapPath} contains non-production URL ${loc}`)
-        pagePaths.add(normalizePathname(parsed.pathname))
+        const normalizedPath = normalizePathname(parsed.pathname)
+        pagePaths.add(normalizedPath)
+        if (sitemapPath === '/sitemap-services.xml') servicesSitemapPaths.add(normalizedPath)
       } catch {
         failures.push(`${sitemapPath} contains malformed loc: ${loc}`)
       }
@@ -249,6 +256,7 @@ async function auditSitemaps(expectedSitemapPaths, forbiddenSitemapPaths) {
 
   return {
     failures,
+    servicesSitemapPaths,
     sitemapFiles: sitemapPaths.length,
     sitemapPageUrls: pagePaths.size,
     expectedPageUrls: expectedSitemapPaths.length,
@@ -323,6 +331,30 @@ async function auditErrorAndRobots() {
   return { failures }
 }
 
+async function auditIndexedServiceBranches(indexedServiceBranchPaths, servicesSitemapPaths) {
+  const failures = []
+  for (const pathname of indexedServiceBranchPaths) {
+    if (!servicesSitemapPaths.has(normalizePathname(pathname))) {
+      failures.push(`/sitemap-services.xml is missing indexed service branch ${productionUrlForPath(pathname)}`)
+    }
+    const { response, text } = await fetchText(pathname, { redirect: 'manual' })
+    if (response.status !== 200) {
+      failures.push(`${pathname} should return HTTP 200, got ${response.status}`)
+      continue
+    }
+    const xRobots = response.headers.get('x-robots-tag') || ''
+    if (/noindex/i.test(xRobots)) {
+      failures.push(`${pathname} must stay indexable, got X-Robots-Tag: ${xRobots}`)
+    }
+    const robotsMatch = text.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i)
+    const robotsContent = robotsMatch?.[1] || ''
+    if (!/\bindex\b/i.test(robotsContent) || !/\bfollow\b/i.test(robotsContent) || /\bnoindex\b/i.test(robotsContent)) {
+      failures.push(`${pathname} should declare index, follow meta robots, got "${robotsContent || '(missing)'}"`)
+    }
+  }
+  return { failures, checked: indexedServiceBranchPaths.length }
+}
+
 if (!baseUrl) {
   console.error('Missing --base-url=<url> or SEO_RELEASE_BASE_URL.')
   process.exit(1)
@@ -334,10 +366,15 @@ const [sitemapAudit, redirectAudit, errorAudit] = await Promise.all([
   auditRedirects(routeModel.redirectEntries, routeModel.pathRedirectEntries),
   auditErrorAndRobots(),
 ])
+const serviceBranchAudit = await auditIndexedServiceBranches(
+  routeModel.indexedServiceBranchPaths,
+  sitemapAudit.servicesSitemapPaths,
+)
 
-const failures = [...sitemapAudit.failures, ...redirectAudit.failures, ...errorAudit.failures]
+const failures = [...sitemapAudit.failures, ...serviceBranchAudit.failures, ...redirectAudit.failures, ...errorAudit.failures]
 const summary = {
   baseUrl,
+  checkedIndexedServiceBranches: serviceBranchAudit.checked,
   checkedRedirects: redirectAudit.checked,
   expectedSitemapUrls: sitemapAudit.expectedPageUrls,
   failures: failures.length,

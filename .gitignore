@@ -73,3 +73,7 @@ apps/web/tina/__generated__/
 # pattern above. syncRootMedia() copies it from repo root into public/ at build,
 # so it MUST stay tracked — it 404'd in prod while ignored.
 !/mpissxxj-portfolio_webp_full_063-1.webp
+
+# Lokale Recherche-Berichte (nicht veröffentlichen)
+/research_notes/
+/reports/

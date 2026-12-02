@@ -162,7 +162,7 @@ const erkrathHubGroup = {
   title: 'Kernbereiche ab Erkrath',
   text: 'Von meiner Basis in Erkrath aus fotografiere ich alle sechs Bereiche im Neandertal, in Düsseldorf und in ganz NRW.',
   links: [
-    ['Automobilfotografie', '/automobil-fotografie.html'],
+    ['Automobilfotografie', '/autofotografie.html'],
     ['Sportwagenfotografie', '/sportwagen-fotografie.html'],
     ['Oldtimerfotografie', '/oldtimer-fotografie.html'],
     ['Motorradfotografie', '/motorrad-fotografie.html'],
@@ -175,13 +175,12 @@ const baseHubGroups = [
     title: 'Düsseldorf',
     text: 'Für Shootings in Düsseldorf, nah an meiner Basis in Erkrath.',
     links: [
-      ['Automobil Düsseldorf', '/automobil-fotografie-duesseldorf.html'],
       ['Autofotografie Düsseldorf', '/autofotografie-duesseldorf.html'],
       ['Sportwagen Düsseldorf', '/sportwagen-fotografie-duesseldorf.html'],
       ['Oldtimer Düsseldorf', '/oldtimer-fotografie-duesseldorf.html'],
       ['Motorrad Düsseldorf', '/motorrad-fotografie-duesseldorf.html'],
       ['Portrait Düsseldorf', '/portraitfotografie-duesseldorf.html'],
-      ['Landschaft Düsseldorf', '/landschaftsfotografie-duesseldorf.html'],
+      ['Landschaft & Prints', '/landschaftsfotografie.html'],
     ],
   },
   {
@@ -294,7 +293,7 @@ const overviewFaq = authoredOverviewFaq.length > 0 ? authoredOverviewFaq : defau
         <div class="cluster-copy">
           {clusterParagraphs.map((paragraph, index) => <p {...tinaAttrs(doc?.photographyIndex?.clusterIntro?.[index], 'text')}>{paragraph}</p>)}
           <div class="cluster-links">
-            {!isRootPhotographyOverview && <a href="/fotografie.html">Alle Fotografie-Bereiche</a>}
+            {!isRootPhotographyOverview && <a href="/">Alle Fotografie-Bereiche</a>}
             {topics.map((topic) => <a href={topic.href}>{topic.title.replace('.', '')}</a>)}
           </div>
         </div>

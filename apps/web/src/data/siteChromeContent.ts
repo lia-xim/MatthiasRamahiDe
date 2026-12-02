@@ -190,7 +190,7 @@ export const siteChromeContent = {
         title: 'Fotografie | Übersicht der Bereiche | Matthias Ramahi',
         description:
           'Fotografie als klare Übersicht: Automobil, Sportwagen, Oldtimer, Motorrad, Portrait und Landschaft — sechs spezialisierte Bereiche mit eigenem Einstieg.',
-        canonicalUrl: 'https://matthiasramahi.de/fotografie.html',
+        canonicalUrl: 'https://matthiasramahi.de/',
       },
     },
     {

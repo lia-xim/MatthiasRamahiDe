@@ -3,6 +3,7 @@ import ContactSlot from '../ContactSlot.astro'
 import AdoptedPageLayout from '../../layouts/AdoptedPageLayout.astro'
 import PreviewToolbar from '../PreviewToolbar.astro'
 import NativeShaderHero from './NativeShaderHero.astro'
+import NativeRecentShoots from './NativeRecentShoots.astro'
 import NativeReviews from './NativeReviews.astro'
 import { localResponsiveImage } from '../../data/localResponsiveThumbs'
 import {
@@ -76,9 +77,9 @@ const normalizeHomeHref = (href?: string) => {
 }
 
 // Bildgrößen (technische Möblierung, bleibt Code — wird nicht im CMS gepflegt)
-const chapterSizes = '(max-width: 780px) calc((100vw, 52px) / 2), (max-width: 1180px) calc((100vw, 112px) / 2), 440px'
-const journalSizes = '(max-width: 780px) calc(100vw, 44px), (max-width: 1180px) calc(100vw, 112px), 460px'
-const aboutSizes = '(max-width: 780px) calc(100vw, 44px), (max-width: 1180px) calc(100vw, 112px), 680px'
+const chapterSizes = '(max-width: 780px) calc((100vw - 52px) / 2), (max-width: 1180px) calc((100vw - 112px) / 2), 440px'
+const journalSizes = '(max-width: 780px) calc(100vw - 44px), (max-width: 1180px) calc(100vw - 112px), 460px'
+const aboutSizes = '(max-width: 780px) calc(100vw - 44px), (max-width: 1180px) calc(100vw - 112px), 680px'
 // Porträt aus dem Original (4090×4825) neu gerechnet, 2026-11.
 const defaultAboutImage = '/assets/optimized/matthias-ramahi-portrait-1080.webp'
 const defaultAboutImageSrcset =
@@ -362,6 +363,8 @@ const journalPosts = (cmsJournalItems.length === 3
         </div>
       </div>
     </section>
+
+    <NativeRecentShoots />
 
     {/* 01 · Statement (light) — gleiches Muster wie „Über mich“ */}
     <section class="statement sec-light" data-theme="light" aria-labelledby="lp-statement-title">

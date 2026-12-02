@@ -7,6 +7,7 @@ import NativeGuideSection from './NativeGuideSection.astro'
 import NativeHubSeries from './NativeHubSeries.astro'
 import NativeFamilyFaq from './NativeFamilyFaq.astro'
 import NativePracticalGuide from './NativePracticalGuide.astro'
+import NativeRecentShoots from './NativeRecentShoots.astro'
 import NativeReviews from './NativeReviews.astro'
 import NativeShootLogSection from './NativeShootLogSection.astro'
 import NativeVehiclePillarBlueprint from './NativeVehiclePillarBlueprint.astro'
@@ -819,6 +820,13 @@ const curatedCityHeading =
 
     {regionalHubKey && <NativeShootLogSection hub={regionalHubKey} />}
 
+    {regionalHubKey === 'nrw-ruhrgebiet' && (
+      <NativeRecentShoots
+        heading="Aktuelle Shootings aus der Praxis."
+        lead="Drei komplette Fahrzeug-Serien aus Düsseldorf, dem Rheinland und von der Interclassic in Brüssel – jeweils mit Ort, Licht und allen Perspektiven."
+      />
+    )}
+
     <NativeVehiclePillarBlueprint discipline="automobil" scopeLabel={!isParentPage && !isKeywordPage ? scope.label : 'NRW'} />
 
     <ContactSlot
@@ -830,7 +838,16 @@ const curatedCityHeading =
       data-contact-lead={contactLead}
     />
 
-    <NativeFamilyJournalLinks clusters={['automotive']} familyHref="autofotografie.html" scopeLabel={scope.label} />
+    <NativeFamilyJournalLinks
+      clusters={['automotive']}
+      familyHref="autofotografie.html"
+      pinnedFiles={
+        ['autofotografie.html', 'autofotografie-duesseldorf.html', 'automobil-fotografie-nrw.html'].includes(legacyFile)
+          ? ['blog-automobilfotografie-im-regen.html']
+          : []
+      }
+      scopeLabel={scope.label}
+    />
 
     {isPracticalGuide && !hasCmsGuide && (
       <NativePracticalGuide

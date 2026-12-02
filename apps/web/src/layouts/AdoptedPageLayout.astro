@@ -125,7 +125,7 @@ const providedJsonLd = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
 const providedTypes = new Set(providedJsonLd.map((item) => String(item?.['@type'] ?? '')))
 
 const familyPillarBreadcrumb: Record<string, { name: string; url: string }> = {
-  automobil: { name: 'Automobilfotografie', url: '/automobil-fotografie.html' },
+  automobil: { name: 'Automobilfotografie', url: '/autofotografie.html' },
   sportwagen: { name: 'Sportwagenfotografie', url: '/sportwagen-fotografie.html' },
   oldtimer: { name: 'Oldtimerfotografie', url: '/oldtimer-fotografie.html' },
   motorrad: { name: 'Motorradfotografie', url: '/motorrad-fotografie.html' },
@@ -172,7 +172,6 @@ if (normalizedLegacyFile !== 'index.html' && !providedTypes.has('BreadcrumbList'
     derivedJsonLd.push(
       breadcrumbJsonLd([
         { name: 'Startseite', url: '/' },
-        { name: 'Fotografie', url: '/fotografie.html' },
         ...(pillar && !isPillarSelf ? [pillar] : []),
         { name: doc?.title || title, url: canonical },
       ]),
@@ -189,7 +188,6 @@ if (normalizedLegacyFile !== 'index.html' && !providedTypes.has('BreadcrumbList'
     derivedJsonLd.push(
       breadcrumbJsonLd([
         { name: 'Startseite', url: '/' },
-        { name: 'Fotografie', url: '/fotografie.html' },
         { name: doc.title || title, url: canonical },
       ]),
     )

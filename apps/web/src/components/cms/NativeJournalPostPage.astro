@@ -77,20 +77,20 @@ const coverFieldSource = doc.coverImage || doc.heroImage ? doc : doc.seo
 const coverFieldName = doc.coverImage ? 'coverImage' : doc.heroImage ? 'heroImage' : doc.seo?.ogImage ? 'ogImage' : undefined
 const hero = imageDisplayUrl(coverImage, 'wide', { allowOriginal: true })
 const categoryMeta: Record<string, { label: string; topicFilter: string; pillarHref: string; pillarLabel: string }> = {
-  automotive: { label: 'Automotive', topicFilter: 'automotive', pillarHref: '/automobil-fotografie.html', pillarLabel: 'Automobilfotografie' },
+  automotive: { label: 'Automotive', topicFilter: 'automotive', pillarHref: '/autofotografie.html', pillarLabel: 'Automobilfotografie' },
   'sports-car': { label: 'Sportwagen', topicFilter: 'sportwagen', pillarHref: '/sportwagen-fotografie.html', pillarLabel: 'Sportwagenfotografie' },
   'classic-car': { label: 'Oldtimer', topicFilter: 'oldtimer', pillarHref: '/oldtimer-fotografie.html', pillarLabel: 'Oldtimerfotografie' },
   motorcycle: { label: 'Motorrad', topicFilter: 'motorrad', pillarHref: '/motorrad-fotografie.html', pillarLabel: 'Motorradfotografie' },
   portrait: { label: 'Portrait', topicFilter: 'portrait', pillarHref: '/portraitfotografie.html', pillarLabel: 'Portraitfotografie' },
   'landscape-print': { label: 'Landschaft & Druck', topicFilter: 'print', pillarHref: '/landschaftsfotografie.html', pillarLabel: 'Landschaft & Fine-Art-Prints' },
-  process: { label: 'Prozess', topicFilter: 'prozess', pillarHref: '/fotografie.html', pillarLabel: 'Fotografie-Bereiche' },
-  'behind-the-scenes': { label: 'Prozess', topicFilter: 'prozess', pillarHref: '/fotografie.html', pillarLabel: 'Fotografie-Bereiche' },
+  process: { label: 'Prozess', topicFilter: 'prozess', pillarHref: '/', pillarLabel: 'Fotografie-Bereiche' },
+  'behind-the-scenes': { label: 'Prozess', topicFilter: 'prozess', pillarHref: '/', pillarLabel: 'Fotografie-Bereiche' },
 }
 const activeCategory = categoryMeta[String(doc.category || '')]
 const categoryLabel = activeCategory?.label || String(doc.category || 'Journal')
 const topicEntry = activeCategory ? journalTopics.find((entry) => entry.filter === activeCategory.topicFilter) : undefined
 const topicHref = topicEntry ? journalIndexPath(topicEntry) : '/blog.html'
-const pillarHref = resolveCanonicalHref(activeCategory?.pillarHref || '/fotografie.html') || '/fotografie.html'
+const pillarHref = resolveCanonicalHref(activeCategory?.pillarHref || '/') || '/'
 const pillarLabel = activeCategory?.pillarLabel || 'Fotografie'
 const readTime = typeof doc.readingTime === 'number' ? `${doc.readingTime} Min` : 'Journal'
 const formattedDate = doc.publishedAt

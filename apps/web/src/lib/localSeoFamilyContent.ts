@@ -1969,7 +1969,7 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     ],
     parentLegacyFile: localSeoParentLegacyFiles.automobil,
     related: [
-      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/automobil-fotografie.html' }),
+      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/autofotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3982.webp', 'Sportwagenfotografie', 1920, 1280, { title: 'Sportwagen', label: '/sportwagen-fotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/20250418-DSC00660.webp', 'Oldtimerfotografie', 1920, 1280, { title: 'Oldtimer', label: '/oldtimer-fotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC6968.webp', 'Motorradfotografie', 1707, 2560, { title: 'Motorrad', label: '/motorrad-fotografie.html' }),
@@ -2021,7 +2021,7 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     ],
     parentLegacyFile: localSeoParentLegacyFiles.sportwagen,
     related: [
-      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/automobil-fotografie.html' }),
+      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/autofotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/20250418-DSC00660.webp', 'Oldtimerfotografie', 1920, 1280, { title: 'Oldtimer', label: '/oldtimer-fotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC6968.webp', 'Motorradfotografie', 1707, 2560, { title: 'Motorrad', label: '/motorrad-fotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC2345-2.webp', 'Sportwagen-Auswahl', 1920, 1280, { title: 'Sportwagen-Auswahl', label: '/portfolio/portfolio-auswahl-sportwagen' }),
@@ -2071,9 +2071,9 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     ],
     parentLegacyFile: localSeoParentLegacyFiles.oldtimer,
     related: [
-      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/automobil-fotografie.html' }),
+      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/autofotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3982.webp', 'Sportwagenfotografie', 1920, 1280, { title: 'Sportwagen', label: '/sportwagen-fotografie.html' }),
-      visual('/assets/optimized/assets-portfolio-dsc8032-1920.webp', 'Drucke', 1920, 2400, { title: 'Drucke', label: '/drucke-sonderanfertigungen-duesseldorf.html' }),
+      visual('/assets/optimized/assets-portfolio-dsc8032-1920.webp', 'Drucke', 1920, 2400, { title: 'Drucke', label: '/fotolabor-druck-duesseldorf.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/20250418-DSC00660.webp', 'Oldtimer-Auswahl', 1920, 1280, { title: 'Oldtimer-Auswahl', label: '/portfolio/portfolio-auswahl-oldtimer' }),
     ],
     searchLinks: [
@@ -2119,7 +2119,7 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     ],
     parentLegacyFile: localSeoParentLegacyFiles.motorrad,
     related: [
-      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/automobil-fotografie.html' }),
+      visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3032_genErase.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/autofotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC3982.webp', 'Sportwagenfotografie', 1920, 1280, { title: 'Sportwagen', label: '/sportwagen-fotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC6979.webp', 'Videografie', 1920, 1280, { title: 'Videografie', label: '/videografie-duesseldorf.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/_DSC6968.webp', 'Motorrad-Auswahl', 1707, 2560, { title: 'Motorrad-Auswahl', label: '/portfolio/portfolio-auswahl-motorrad' }),
@@ -2169,7 +2169,7 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     parentLegacyFile: localSeoParentLegacyFiles.portrait,
     related: [
       visual('/assets/optimized/assets-portfolio-wettberwerb-foto5-wunder-der-natur2-1920.webp', 'Landschaftsfotografie', 1920, 1280, { title: 'Landschaft', label: '/landschaftsfotografie.html' }),
-      visual('/assets/optimized/assets-photos-automobil-neon-1920.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/automobil-fotografie.html' }),
+      visual('/assets/optimized/assets-photos-automobil-neon-1920.webp', 'Automobilfotografie', 1920, 1280, { title: 'Automobil', label: '/autofotografie.html' }),
       visual('/assets/optimized/assets-portfolio-dsc3032-generase-1-1920.webp', 'Videografie', 1920, 1280, { title: 'Videografie', label: '/videografie-duesseldorf.html' }),
       visual('/assets/portraits/_DSC9321-Enhanced-NR.webp', 'Portfolio', 1707, 2560, { title: 'Portfolio', label: '/portfolio.html' }),
     ],
@@ -2228,7 +2228,7 @@ export const localSeoFamilyContent: Record<LocalSeoLayoutFamily, LocalSeoFamilyC
     related: [
       visual('/assets/photos/portrait-blue.webp', 'Portraitfotografie', 2048, 2560, { title: 'Portrait', label: '/portraitfotografie.html' }),
       visual('https://cms.matthiasramahi.de/uploads/payload/20250418-DSC00660.webp', 'Oldtimerfotografie', 1920, 1280, { title: 'Oldtimer', label: '/oldtimer-fotografie.html' }),
-      visual('/assets/optimized/assets-portfolio-20250605-dsc03978-1920.webp', 'Drucke', 1707, 2560, { title: 'Drucke', label: '/drucke-sonderanfertigungen-duesseldorf.html' }),
+      visual('/assets/optimized/assets-portfolio-20250605-dsc03978-1920.webp', 'Drucke', 1707, 2560, { title: 'Drucke', label: '/fotolabor-druck-duesseldorf.html' }),
       visual('/assets/optimized/assets-portfolio-wettberwerb-foto10-wunder-der-natur-1920.webp', 'Portfolio', 1920, 1194, { title: 'Portfolio', label: '/portfolio.html' }),
     ],
     searchLinks: [

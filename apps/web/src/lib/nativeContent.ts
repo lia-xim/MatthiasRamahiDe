@@ -145,7 +145,7 @@ const rawCmsMediaUrl = (media: PayloadMedia | string | undefined, size: 'wide' |
 }
 
 const homeChapterSizes =
-  '(max-width: 780px) calc((100vw, 52px) / 2), (max-width: 1180px) calc((100vw, 112px) / 2), 437px'
+  '(max-width: 780px) calc((100vw - 52px) / 2), (max-width: 1180px) calc((100vw - 112px) / 2), 437px'
 
 const defaultHomeHeroLead =
   'Automobil-, Portrait- und Landschaftsfotografie aus Düsseldorf für Marken, Sammler und Menschen mit Anspruch.'
@@ -279,7 +279,7 @@ export const homeHeroImagesFor = (doc: PayloadDoc | null | undefined) => homeHer
 export const homeChapters: HomeChapter[] = [
   {
     title: 'Automobil',
-    href: '/automobil-fotografie-duesseldorf.html',
+    href: '/autofotografie-duesseldorf.html',
     image: '/assets/optimized/assets-photos-automobil-sunset-960.webp',
     srcset:
       '/assets/optimized/assets-photos-automobil-sunset-480.webp 480w, /assets/optimized/assets-photos-automobil-sunset-640.webp 640w, /assets/optimized/assets-photos-automobil-sunset-960.webp 960w, /assets/optimized/assets-photos-automobil-sunset-1280.webp 1280w',
@@ -339,7 +339,7 @@ export const homeChapters: HomeChapter[] = [
   },
   {
     title: 'Landschaft',
-    href: '/landschaftsfotografie-duesseldorf.html',
+    href: '/landschaftsfotografie.html',
     image: '/assets/optimized/assets-photos-landschaft-720.webp',
     srcset:
       '/assets/optimized/assets-photos-landschaft-480.webp 480w, /assets/optimized/assets-photos-landschaft-720.webp 720w, /assets/optimized/assets-photos-landschaft-960.webp 960w',
@@ -358,7 +358,7 @@ export const homeServices: HomeService[] = [
     text: 'FineArt- und Hochwertdruck: von der Datei bis zur signierten Edition.',
   },
   {
-    href: '/grossformatdruck-duesseldorf.html',
+    href: '/fotolabor-druck-duesseldorf.html',
     title: 'Großformatdruck',
     text: 'Poster, Banner, Messewände, Acrylglas: kalibrierte Galeriequalität.',
   },
@@ -383,7 +383,7 @@ export const homeServices: HomeService[] = [
     text: 'Marken-, Event- und Imagefilm: vom Konzept bis zum finalen Cut.',
   },
   {
-    href: '/drucke-sonderanfertigungen-duesseldorf.html',
+    href: '/fotolabor-druck-duesseldorf.html',
     title: 'Drucke & Sonderanfertigungen',
     text: 'Mappen, Editionen, Geschenke und Interior: von der Idee zum Unikat.',
   },
@@ -396,7 +396,7 @@ export const homeJournalCards: HomeJournalCard[] = [
     dataSrc: '/assets/optimized/assets-photos-oldtimer-stage-960.webp',
     dataSrcset:
       '/assets/optimized/assets-photos-oldtimer-stage-640.webp 640w, /assets/optimized/assets-photos-oldtimer-stage-960.webp 960w, /assets/optimized/assets-photos-oldtimer-stage-1280.webp 1280w',
-    sizes: '(max-width: 780px) calc(100vw, 44px), (max-width: 1180px) calc((100vw, 112px) / 2), 437px',
+    sizes: '(max-width: 780px) calc(100vw - 44px), (max-width: 1180px) calc((100vw - 112px) / 2), 437px',
     alt: 'Location Setup für Oldtimer',
     width: 1920,
     height: 1280,
@@ -418,7 +418,7 @@ export const homeJournalCards: HomeJournalCard[] = [
     dataSrc: '/assets/optimized/assets-photos-landschaft-720.webp',
     dataSrcset:
       '/assets/optimized/assets-photos-landschaft-480.webp 480w, /assets/optimized/assets-photos-landschaft-720.webp 720w, /assets/optimized/assets-photos-landschaft-960.webp 960w',
-    sizes: '(max-width: 780px) calc(100vw, 44px), (max-width: 1180px) calc((100vw, 112px) / 2), 437px',
+    sizes: '(max-width: 780px) calc(100vw - 44px), (max-width: 1180px) calc((100vw - 112px) / 2), 437px',
     alt: 'Lokal arbeiten im Rheinland',
     width: 1707,
     height: 2560,
@@ -456,7 +456,7 @@ export const servicesIndexItems: ServicesIndexItem[] = [
   },
   {
     id: 'grossformat',
-    href: '/grossformatdruck-duesseldorf.html',
+    href: '/fotolabor-druck-duesseldorf.html',
     headline: 'Großformat<em>druck.</em>',
     text: 'Für große Auftritte: Poster, Banner, Acrylglasdrucke oder Messesysteme in hochwertiger Qualität. Geeignet für Ausstellungen, Autohauspräsentationen, Schaufenster, Messewände und Interior-Lösungen mit klarer Fernwirkung.',
     tags: ['Poster', 'Banner', 'Acrylglas'],
@@ -608,7 +608,7 @@ export const servicesIndexItems: ServicesIndexItem[] = [
   },
   {
     id: 'sonder',
-    href: '/drucke-sonderanfertigungen-duesseldorf.html',
+    href: '/fotolabor-druck-duesseldorf.html',
     headline: 'Drucke & <em>Sonderanfertigungen.</em>',
     text: 'Für Motive, die einen besonderen Ort bekommen sollen: Sonderformate, Materialtests, dekorative Drucklösungen und individuelle Präsentationen werden passend zu Raum, Anlass, Menge, Oberfläche und gewünschter Wirkung geplant.',
     tags: ['Sonderformate', 'Materialtest', 'Interior'],
@@ -684,7 +684,7 @@ export const photographyTopics: PhotographyTopic[] = [
     title: 'Automobil.',
     emphasis: 'Fotografie.',
     text: 'Für Fahrzeuge, Marken, Händler und private Verkäufe: Exterieur, Interieur, Details und Lichtführung werden so geplant, dass aus einem Auto eine verwertbare Bildserie wird. Für Website, Inserat, Social, Print und Kampagne.',
-    href: '/automobil-fotografie.html',
+    href: '/autofotografie.html',
     linkLabel: 'Zur Automobil Fotografie →',
     image: '/assets/optimized/assets-photos-automobil-neon-960.webp',
     alt: 'Automobil im kontrollierten Neonlicht',

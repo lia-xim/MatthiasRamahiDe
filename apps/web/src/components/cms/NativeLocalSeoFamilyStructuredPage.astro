@@ -54,12 +54,7 @@ const contactLead = scope.generic
   ? `Schreibe kurz, welche Bildserie für ${serviceLabel} geplant ist, wo das Projekt stattfindet, welche Wirkung die Bilder tragen sollen und ob die Nutzung privat, kommerziell, redaktionell oder für Verkauf und Kampagne gedacht ist.`
   : familyContent.contactLead(scope, serviceLabel)
 const contactSubject = scope.generic ? `${serviceLabel} Anfrage` : `${serviceLabel} ${scope.label} Anfrage`
-const overviewHref =
-  scope.generic || !['deutschland', 'duesseldorf', 'nrw'].includes(scope.slug)
-    ? '/fotografie.html'
-    : scope.slug === 'duesseldorf'
-      ? '/fotografie-duesseldorf.html'
-      : `/fotografie-${scope.slug}.html`
+const overviewHref = scope.slug === 'nrw' ? '/fotografie-nrw.html' : '/'
 
 const familyTone: Record<string, string> = {
   automobil: 'Exterieur, Interieur, Details und Kampagne',

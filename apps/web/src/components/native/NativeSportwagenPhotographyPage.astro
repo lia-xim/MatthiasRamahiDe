@@ -805,7 +805,7 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
         <div class="rl-grid">
           {finalRelatedAreas.map((area, index) => (
             <a class="rl-card" href={area.href}>
-              <img data-src={area.dataSrc} src={area.mobile || area.src || area.dataSrc} srcset={area.srcset || undefined} sizes={area.srcset ? '(max-width: 900px) 80vw, 24vw' : undefined} loading="lazy" alt={area.alt} width={area.width} height={area.height} decoding="async" {...tinaAttrs(doc?.relatedSection?.items?.[index], 'image')} />
+              <img src={area.mobile || area.src || area.dataSrc} srcset={area.srcset || undefined} sizes={area.srcset ? '(max-width: 900px) 80vw, 24vw' : undefined} loading="lazy" alt={area.alt} width={area.width} height={area.height} decoding="async" {...tinaAttrs(doc?.relatedSection?.items?.[index], 'image')} />
               <div class="overlay"></div>
               <div class="content"><div><strong {...tinaAttrs(doc?.relatedSection?.items?.[index], 'title')}>{area.title}</strong></div><span class="arrow">→</span></div>
             </a>
