@@ -1,0 +1,682 @@
+---
+import { NRW_SPOT_FILTER_GROUPS, type NrwSpotEntry } from '../../lib/nrwSpotFilter'
+
+type Props = {
+  spots: NrwSpotEntry[]
+}
+
+const { spots } = Astro.props as Props
+const filterGroups = [
+  NRW_SPOT_FILTER_GROUPS.region,
+  NRW_SPOT_FILTER_GROUPS.style,
+  NRW_SPOT_FILTER_GROUPS.clearance,
+  NRW_SPOT_FILTER_GROUPS.light,
+]
+---
+<div class="nrw-spot-filter" data-nrw-spot-filter>
+  <div class="nrw-spot-filter__deck" role="region" aria-labelledby="nrw-spot-filter-heading">
+    <div class="nrw-spot-filter__head">
+      <span class="nrw-spot-filter__tag">Interaktiver Spot-Finder · {spots.length} geprüfte Orte</span>
+      <h3 id="nrw-spot-filter-heading" class="nrw-spot-filter__heading">
+        NRW Auto-Fotospots filtern
+      </h3>
+      <p class="nrw-spot-filter__intro">
+        Kombiniere Region, Bildlook, Bodenfreiheit und Lichtfenster – die {spots.length} Locations aus Düsseldorf, Erkrath und dem Ruhrgebiet filtern sich sofort.
+      </p>
+    </div>
+
+    <div class="nrw-spot-filter__controls">
+      {filterGroups.map((group) => (
+        <div
+          class="nrw-spot-filter__group"
+          role="group"
+          aria-labelledby={`nrw-filter-group-${group.id}`}
+        >
+          <span id={`nrw-filter-group-${group.id}`} class="nrw-spot-filter__group-label">
+            {group.label}
+          </span>
+          <div class="nrw-spot-filter__pills">
+            {group.options.map((option) => (
+              <button
+                type="button"
+                class="nrw-spot-pill"
+                data-filter-group={group.id}
+                data-filter-value={option.value}
+                aria-pressed={option.value === 'all' ? 'true' : 'false'}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="nrw-spot-filter__statusbar">
+      <p class="nrw-spot-filter__status" role="status" aria-live="polite">
+        Zeige <strong data-spot-count>{spots.length}</strong> von <span data-spot-total>{spots.length}</span> NRW-Spots
+      </p>
+      <button type="button" class="nrw-spot-filter__reset" data-spot-reset disabled>
+        Filter zurücksetzen
+      </button>
+    </div>
+
+    <noscript>
+      <p class="nrw-spot-filter__noscript">
+        JavaScript ist deaktiviert – alle {spots.length} NRW-Fotospots werden vollständig in der Vergleichstabelle unten angezeigt.
+      </p>
+    </noscript>
+  </div>
+
+  <div class="nrw-spot-table-wrap" data-spot-table-wrap>
+    <table class="nrw-spot-table">
+      <caption class="nrw-sr-only">
+        Vergleich der {spots.length} geprüften Auto-Fotospots in NRW nach Look, Lichtfenster, Zufahrt für tiefergelegte Fahrzeuge und Genehmigung
+      </caption>
+      <thead class="nrw-sr-only">
+        <tr>
+          <th scope="col">Region / Spot</th>
+          <th scope="col">Look &amp; Architektur</th>
+          <th scope="col">Bestes Lichtfenster</th>
+          <th scope="col">Zufahrt &amp; Bodenfreiheit</th>
+          <th scope="col">Genehmigung &amp; Praxis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {spots.map((spot) => (
+          <tr
+            class="nrw-spot-row"
+            data-spot-row
+            data-spot-id={spot.id}
+            data-region={spot.region}
+            data-styles={spot.styles.join(' ')}
+            data-clearance={spot.clearance}
+            data-light={spot.lightWindows.join(' ')}
+          >
+            <th scope="row" class="nrw-spot-row__head">
+              <div class="nrw-spot-row__badges">
+                <span class="nrw-spot-badge nrw-spot-badge--region">{spot.regionLabel}</span>
+                <span
+                  class:list={[
+                    'nrw-spot-badge',
+                    spot.experience === 'shooting' ? 'nrw-spot-badge--shooting' : 'nrw-spot-badge--scouted',
+                  ]}
+                >
+                  {spot.experienceLabel}
+                </span>
+                <span
+                  class:list={[
+                    'nrw-spot-badge',
+                    spot.clearance === 'entspannt' ? 'nrw-spot-badge--flat' : 'nrw-spot-badge--caution',
+                  ]}
+                >
+                  {spot.clearanceLabel}
+                </span>
+              </div>
+              <span class="nrw-spot-row__title">{spot.fullLabel}</span>
+            </th>
+            <td class="nrw-spot-row__cell" data-label="Look & Architektur">{spot.look}</td>
+            <td class="nrw-spot-row__cell" data-label="Bestes Lichtfenster">{spot.lightWindow}</td>
+            <td class="nrw-spot-row__cell" data-label="Zufahrt & Bodenfreiheit">{spot.access}</td>
+            <td class="nrw-spot-row__cell" data-label="Genehmigung & Praxis">{spot.permit}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="nrw-spot-empty" data-spot-empty hidden>
+    <p class="nrw-spot-empty__title">Kein NRW-Spot passt zu genau dieser Kombination.</p>
+    <p class="nrw-spot-empty__text">
+      Lockere ein Filterkriterium oder setze alle Filter zurück, um wieder alle {spots.length} geprüften Locations in NRW zu vergleichen.
+    </p>
+    <button type="button" class="nrw-spot-empty__reset" data-spot-empty-reset>
+      Filter zurücksetzen
+    </button>
+  </div>
+
+  <div class="nrw-spot-cta">
+    <div class="nrw-spot-cta__copy">
+      <strong class="nrw-spot-cta__title">Wunsch-Spot gefunden?</strong>
+      <p class="nrw-spot-cta__text">
+        Schick mir Fahrzeugmodell, Lackfarbe und Wunschregion in NRW – ich prüfe Zufahrt, Lichtfenster und Ausweichfläche vorab.
+      </p>
+    </div>
+    <a class="nrw-spot-cta__link" href="/autofotografie-duesseldorf.html#anfrage">
+      Auto-Shooting anfragen <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-nrw-spot-filter]')
+    roots.forEach((root) => {
+      if (root.getAttribute('data-nrw-spot-filter-ready') === 'true') return
+      root.setAttribute('data-nrw-spot-filter-ready', 'true')
+
+      const rows = Array.from(root.querySelectorAll('[data-spot-row]'))
+      const pills = Array.from(root.querySelectorAll('[data-filter-group][data-filter-value]'))
+      const countEl = root.querySelector('[data-spot-count]')
+      const totalEl = root.querySelector('[data-spot-total]')
+      const resetBtn = root.querySelector('[data-spot-reset]')
+      const emptyResetBtn = root.querySelector('[data-spot-empty-reset]')
+      const emptyState = root.querySelector('[data-spot-empty]')
+      const tableWrap = root.querySelector('[data-spot-table-wrap]')
+
+      const state = {
+        region: 'all',
+        style: 'all',
+        clearance: 'all',
+        light: 'all',
+      }
+
+      if (totalEl) totalEl.textContent = String(rows.length)
+
+      const hasToken = (attrValue, target) => {
+        if (!attrValue) return false
+        return attrValue.trim().split(/\s+/).includes(target)
+      }
+
+      const syncUi = () => {
+        let visibleCount = 0
+
+        rows.forEach((row) => {
+          const regionMatch = state.region === 'all' || row.getAttribute('data-region') === state.region
+          const styleMatch = state.style === 'all' || hasToken(row.getAttribute('data-styles'), state.style)
+          const clearanceMatch = state.clearance === 'all' || row.getAttribute('data-clearance') === state.clearance
+          const lightMatch = state.light === 'all' || hasToken(row.getAttribute('data-light'), state.light)
+
+          const visible = regionMatch && styleMatch && clearanceMatch && lightMatch
+          row.hidden = !visible
+          if (visible) visibleCount += 1
+        })
+
+        pills.forEach((pill) => {
+          const group = pill.getAttribute('data-filter-group')
+          const value = pill.getAttribute('data-filter-value')
+          if (!group || !value) return
+          const active = state[group] === value
+          pill.setAttribute('aria-pressed', active ? 'true' : 'false')
+        })
+
+        const hasActiveFilter = Object.values(state).some((value) => value !== 'all')
+        if (countEl) countEl.textContent = String(visibleCount)
+        if (resetBtn) {
+          resetBtn.disabled = !hasActiveFilter
+          resetBtn.setAttribute('data-active', hasActiveFilter ? 'true' : 'false')
+        }
+        if (emptyState) emptyState.hidden = visibleCount > 0
+        if (tableWrap) tableWrap.hidden = visibleCount === 0
+      }
+
+      const resetFilters = (returnFocus) => {
+        state.region = 'all'
+        state.style = 'all'
+        state.clearance = 'all'
+        state.light = 'all'
+        syncUi()
+        if (returnFocus && pills[0] instanceof HTMLElement) {
+          pills[0].focus()
+        }
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const group = pill.getAttribute('data-filter-group')
+          const value = pill.getAttribute('data-filter-value')
+          if (!group || !value || !(group in state)) return
+          if (value === 'all') {
+            state[group] = 'all'
+          } else {
+            state[group] = state[group] === value ? 'all' : value
+          }
+          syncUi()
+        })
+      })
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => resetFilters(false))
+      }
+      if (emptyResetBtn) {
+        emptyResetBtn.addEventListener('click', () => resetFilters(true))
+      }
+
+      syncUi()
+    })
+  })()
+</script>
+
+<style is:global>
+  body .journal-editorial .nrw-spot-filter {
+    margin: 28px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  body .journal-editorial .nrw-spot-filter .nrw-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  body .journal-editorial .nrw-spot-filter [hidden] {
+    display: none !important;
+  }
+
+  /* Dark editorial control deck */
+  body .journal-editorial .nrw-spot-filter__deck {
+    background: #101217;
+    color: #f3f5ef;
+    border: 1px solid rgba(243, 245, 239, .14);
+    border-left: 3px solid #cf392e;
+    padding: clamp(20px, 3vw, 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  body .journal-editorial .nrw-spot-filter__head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  body .journal-editorial .nrw-spot-filter__tag {
+    display: inline-block;
+    font: 700 11px/1.4 var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #f06d63;
+  }
+  body .journal-editorial .nrw-spot-filter__heading {
+    margin: 0;
+    color: #f3f5ef;
+    font-size: clamp(22px, 2.3vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+  body .journal-support .article-grid section .nrw-spot-filter__intro,
+  body .journal-editorial .nrw-spot-filter__intro {
+    margin: 0;
+    max-width: 60ch;
+    color: rgba(243, 245, 239, .82) !important;
+    font-size: clamp(.9375rem, .88rem + .16vw, 1.0625rem) !important;
+    line-height: 1.55;
+  }
+  body .journal-editorial .nrw-spot-filter__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(243, 245, 239, .12);
+  }
+  body .journal-editorial .nrw-spot-filter__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  body .journal-editorial .nrw-spot-filter__group-label {
+    font: 600 11px/1.4 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(243, 245, 239, .68);
+  }
+  body .journal-editorial .nrw-spot-filter__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body .journal-editorial .nrw-spot-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 245, 239, .24);
+    background: rgba(243, 245, 239, .05);
+    color: #f3f5ef;
+    font: 600 14px/1.25 var(--font);
+    letter-spacing: 0;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  body .journal-editorial .nrw-spot-pill:hover {
+    background: rgba(243, 245, 239, .14);
+    border-color: rgba(243, 245, 239, .58);
+  }
+  body .journal-editorial .nrw-spot-pill:focus-visible {
+    outline: 2px solid #f3f5ef;
+    outline-offset: 2px;
+  }
+  body .journal-editorial .nrw-spot-pill[aria-pressed="true"] {
+    background: #cf392e;
+    border-color: #cf392e;
+    color: #ffffff;
+  }
+  body .journal-editorial .nrw-spot-pill[aria-pressed="true"]:hover {
+    background: #b92f25;
+    border-color: #b92f25;
+  }
+
+  /* Live status bar & reset */
+  body .journal-editorial .nrw-spot-filter__statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(243, 245, 239, .14);
+  }
+  body .journal-support .article-grid section .nrw-spot-filter__status,
+  body .journal-editorial .nrw-spot-filter__status {
+    margin: 0;
+    color: rgba(243, 245, 239, .88) !important;
+    font: 500 13px/1.4 var(--mono) !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  body .journal-editorial .nrw-spot-filter__status strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  body .journal-editorial .nrw-spot-filter__reset {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+    border: 1px solid rgba(243, 245, 239, .36);
+    background: transparent;
+    color: #f3f5ef;
+    font: 600 11px/1.2 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, opacity .18s ease;
+  }
+  body .journal-editorial .nrw-spot-filter__reset:hover:not(:disabled),
+  body .journal-editorial .nrw-spot-filter__reset:focus-visible:not(:disabled) {
+    background: #f3f5ef;
+    border-color: #f3f5ef;
+    color: #101217;
+  }
+  body .journal-editorial .nrw-spot-filter__reset:focus-visible {
+    outline: 2px solid #cf392e;
+    outline-offset: 2px;
+  }
+  body .journal-editorial .nrw-spot-filter__reset:disabled {
+    opacity: .42;
+    cursor: default;
+  }
+  body .journal-support .article-grid section .nrw-spot-filter__noscript,
+  body .journal-editorial .nrw-spot-filter__noscript {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(243, 245, 239, .12);
+    color: rgba(243, 245, 239, .82) !important;
+    font-size: 14px !important;
+    line-height: 1.5;
+  }
+
+  /* Semantic SSR table rendered as structured editorial spot cards (zero horizontal scroll) */
+  body .journal-editorial .nrw-spot-table-wrap {
+    width: 100%;
+  }
+  body .journal-editorial .nrw-spot-table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+  }
+  body .journal-editorial .nrw-spot-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  body .journal-editorial .nrw-spot-table tbody tr.nrw-spot-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: border-color .2s ease;
+  }
+  body .journal-editorial .nrw-spot-table tbody tr.nrw-spot-row:hover {
+    border-color: rgba(16, 18, 23, .32);
+  }
+  body .journal-editorial .nrw-spot-table tbody tr.nrw-spot-row[hidden] {
+    display: none !important;
+  }
+  body .journal-editorial .nrw-spot-row__head {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 14px;
+    text-align: left;
+    font-weight: 700;
+    background: rgba(16, 18, 23, .035);
+    border-bottom: 1px solid var(--line);
+  }
+  body .journal-editorial .nrw-spot-row__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  body .journal-editorial .nrw-spot-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border: 1px solid rgba(16, 18, 23, .16);
+    background: var(--white);
+    color: rgba(16, 18, 23, .78);
+    font: 600 11px/1.35 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  body .journal-editorial .nrw-spot-badge--region {
+    background: #101217;
+    border-color: #101217;
+    color: #f3f5ef;
+  }
+  body .journal-editorial .nrw-spot-badge--shooting {
+    border-color: rgba(207, 57, 46, .42);
+    background: rgba(207, 57, 46, .08);
+    color: #9e2219;
+  }
+  body .journal-editorial .nrw-spot-badge--caution {
+    border-color: rgba(16, 18, 23, .28);
+    background: rgba(16, 18, 23, .06);
+    color: #101217;
+  }
+  body .journal-editorial .nrw-spot-row__title {
+    display: block;
+    color: var(--ink);
+    font-size: clamp(18px, 1.55vw, 22px);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -.015em;
+  }
+  body .journal-editorial .nrw-spot-row__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 18px 15px;
+    border-bottom: 1px solid var(--line);
+    color: rgba(16, 18, 23, .82);
+    font-size: 15.5px;
+    line-height: 1.55;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+  body .journal-editorial .nrw-spot-row__cell:nth-of-type(odd) {
+    border-right: 1px solid var(--line);
+  }
+  body .journal-editorial .nrw-spot-row__cell:nth-last-of-type(-n + 2) {
+    border-bottom: 0;
+  }
+  body .journal-editorial .nrw-spot-row__cell::before {
+    content: attr(data-label);
+    display: block;
+    color: rgba(16, 18, 23, .62);
+    font: 700 10.5px/1.35 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  /* Empty state */
+  body .journal-editorial .nrw-spot-empty {
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-left: 3px solid #cf392e;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  body .journal-support .article-grid section .nrw-spot-empty__title,
+  body .journal-editorial .nrw-spot-empty__title {
+    margin: 0;
+    color: var(--ink) !important;
+    font-weight: 700;
+    font-size: clamp(18px, 1.6vw, 22px) !important;
+    line-height: 1.25;
+  }
+  body .journal-support .article-grid section .nrw-spot-empty__text,
+  body .journal-editorial .nrw-spot-empty__text {
+    margin: 0;
+    color: rgba(16, 18, 23, .78) !important;
+    font-size: 16px !important;
+    line-height: 1.55;
+  }
+  body .journal-editorial .nrw-spot-empty__reset {
+    appearance: none;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 18px;
+    border: 1px solid #101217;
+    background: #101217;
+    color: #f3f5ef;
+    font: 600 11px/1.2 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  body .journal-editorial .nrw-spot-empty__reset:hover,
+  body .journal-editorial .nrw-spot-empty__reset:focus-visible {
+    background: #cf392e;
+    border-color: #cf392e;
+    color: #ffffff;
+  }
+
+  /* Contextual Shooting CTA */
+  body .journal-editorial .nrw-spot-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: clamp(18px, 2.6vw, 26px);
+    background: #101217;
+    color: #f3f5ef;
+    border-left: 3px solid #cf392e;
+  }
+  body .journal-editorial .nrw-spot-cta__copy {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  body .journal-editorial .nrw-spot-cta__title {
+    color: #ffffff;
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  body .journal-support .article-grid section .nrw-spot-cta__text,
+  body .journal-editorial .nrw-spot-cta__text {
+    margin: 0;
+    color: rgba(243, 245, 239, .82) !important;
+    font-size: clamp(.9375rem, .88rem + .14vw, 1rem) !important;
+    line-height: 1.5;
+  }
+  body .journal-editorial .nrw-spot-cta__link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 20px;
+    border: 1px solid #cf392e;
+    background: #cf392e;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font: 600 12px/1.2 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  body .journal-editorial .nrw-spot-cta__link:hover,
+  body .journal-editorial .nrw-spot-cta__link:focus-visible {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #101217 !important;
+  }
+  body .journal-editorial .nrw-spot-cta__link:focus-visible {
+    outline: 2px solid #cf392e;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 680px) {
+    body .journal-editorial .nrw-spot-filter__deck {
+      padding: 18px 16px;
+    }
+    body .journal-editorial .nrw-spot-pill {
+      font-size: 13.5px;
+      padding: 9px 13px;
+    }
+    body .journal-editorial .nrw-spot-table tbody tr.nrw-spot-row {
+      grid-template-columns: 1fr;
+    }
+    body .journal-editorial .nrw-spot-row__head {
+      padding: 14px 15px 12px;
+    }
+    body .journal-editorial .nrw-spot-row__cell {
+      padding: 11px 15px 13px;
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--line) !important;
+    }
+    body .journal-editorial .nrw-spot-row__cell:last-of-type {
+      border-bottom: 0 !important;
+    }
+    body .journal-editorial .nrw-spot-cta {
+      padding: 18px 16px;
+    }
+    body .journal-editorial .nrw-spot-cta__link {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>

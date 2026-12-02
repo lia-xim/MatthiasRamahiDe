@@ -2,6 +2,7 @@
 import AdoptedPageLayout from '../../layouts/AdoptedPageLayout.astro'
 import ContactSlot from '../ContactSlot.astro'
 import GooglePreferredSource from './GooglePreferredSource.astro'
+import NativeNrwSpotFilter from './NativeNrwSpotFilter.astro'
 import { localResponsiveImage } from '../../data/localResponsiveThumbs'
 import {
   getRelatedJournalArticles,
@@ -13,6 +14,7 @@ import {
 import { getLegacyRedirectTarget } from '../../lib/adoptedRoutes'
 import { versionStaticAssetUrl } from '../../lib/cache'
 import { renderJournalBodyHtml } from '../../lib/journalMarkdown'
+import { splitNrwSpotComparisonBlock } from '../../lib/nrwSpotFilter'
 import { imageDimensions, imageDisplayUrl, toAbsoluteSiteUrl, toDisplayAssetUrl, toRootRelativeHref } from '../../lib/payload'
 import { breadcrumbJsonLd, faqJsonLd, imageLicenseMetadata, type JsonLd } from '../../lib/seo'
 import { journalIndexPath, journalTopics } from '../../lib/journalIndexRoutes'
@@ -54,6 +56,7 @@ const resolveCanonicalHref = (href?: string) => {
 }
 
 const articleHref = (href?: string) => resolveCanonicalHref(href || 'blog.html')
+const isNrwSpotFilterArticle = article.legacyFile.toLowerCase() === 'blog-fotospots-autos-nrw.html'
 const relatedArticles = getRelatedJournalArticles(article, 3)
 const plainTitle = article.title.replace(/<[^>]+>/g, '')
 const canonicalUrl = `/${article.legacyFile}`
@@ -284,7 +287,7 @@ Astro.response.headers.set('x-cms-page-kind', 'journal-tina-source')
 
             <div class="ahero__meta">
               <a class="ahero__author" href="/ueber-mich.html">
-                <img src={authorImage} alt="" width="40" height="40" loading="eager" decoding="async" />
+                <img src={authorImage} alt="Matthias Ramahi" width="40" height="40" loading="eager" decoding="async" />
                 <span>Matthias Ramahi</span>
               </a>
               <span class="ahero__facts">
@@ -359,6 +362,22 @@ Astro.response.headers.set('x-cms-page-kind', 'journal-tina-source')
                     <section class="journal-bridge">
                       <h3>{block.headline}</h3>
                       <Fragment set:html={renderMarkdownBody(block.body)} />
+                    </section>
+                  )
+                }
+                const nrwSpotComparison = isNrwSpotFilterArticle ? splitNrwSpotComparisonBlock(block.body) : null
+                if (nrwSpotComparison) {
+                  return (
+                    <section id={sectionIdByBlockIndex.get(index) || slugifyBlockHeading(block.headline, index)} class="journal-section">
+                      {block.eyebrow && <p class="kicker">{block.eyebrow}</p>}
+                      <h2>{block.headline}</h2>
+                      {nrwSpotComparison.beforeTableMarkdown && (
+                        <Fragment set:html={renderMarkdownBody(nrwSpotComparison.beforeTableMarkdown)} />
+                      )}
+                      <NativeNrwSpotFilter spots={nrwSpotComparison.spots} />
+                      {nrwSpotComparison.afterTableMarkdown && (
+                        <Fragment set:html={renderMarkdownBody(nrwSpotComparison.afterTableMarkdown)} />
+                      )}
                     </section>
                   )
                 }
