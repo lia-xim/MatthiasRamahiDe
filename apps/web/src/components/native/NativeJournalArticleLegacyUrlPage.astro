@@ -685,25 +685,35 @@ Astro.response.headers.set('x-cms-page-kind', 'journal-tina-source')
   body .journal-editorial .journal-inline-cta {
     border-left: 3px solid var(--red);
   }
+  /* Die Anfrage-Box ist eine Randnotiz im Text, kein zweiter Hero: Ueberschrift
+     in Abschnittsgroesse, Button hell gefuellt wie auf dem Rest der Seite. */
+  body .journal-editorial .journal-inline-cta h2 {
+    max-width: 22ch;
+    font-size: clamp(26px, 2.4vw, 36px) !important;
+    line-height: 1.04;
+  }
   body .journal-editorial .journal-inline-cta p {
     color: rgba(248, 250, 244, .82);
   }
   body .journal-editorial .journal-inline-cta a {
-    color: #fff !important;
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    color: var(--ink) !important;
     text-decoration: none !important;
-    background: var(--red);
-    border-color: var(--red);
-    font: 600 12px/1 var(--mono);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    padding: 12px 22px;
+    background: #f3f5ef;
+    border: 1px solid #f3f5ef;
+    font: 600 16px/1.2 var(--font);
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 0 26px;
     transition: background-color .2s ease, border-color .2s ease, color .2s ease;
   }
   body .journal-editorial .journal-inline-cta a:hover,
   body .journal-editorial .journal-inline-cta a:focus-visible {
-    background: #fff;
-    border-color: #fff;
-    color: var(--ink) !important;
+    background: transparent;
+    border-color: #f3f5ef;
+    color: #f3f5ef !important;
   }
   body .journal-editorial .journal-link-list a {
     color: var(--ink);

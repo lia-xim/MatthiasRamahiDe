@@ -21,7 +21,7 @@ const filterGroups = [
         NRW Auto-Fotospots filtern
       </h3>
       <p class="nrw-spot-filter__intro">
-        Kombiniere Region, Bildlook, Bodenfreiheit und Lichtfenster – die {spots.length} Locations aus Düsseldorf, Erkrath und dem Ruhrgebiet filtern sich sofort.
+        Kombiniere Region, Bildlook, Bodenfreiheit und Lichtfenster. Die {spots.length} Locations aus Düsseldorf, Erkrath und dem Ruhrgebiet filtern sich sofort.
       </p>
     </div>
 
@@ -63,7 +63,7 @@ const filterGroups = [
 
     <noscript>
       <p class="nrw-spot-filter__noscript">
-        JavaScript ist deaktiviert – alle {spots.length} NRW-Fotospots werden vollständig in der Vergleichstabelle unten angezeigt.
+        JavaScript ist deaktiviert. Alle {spots.length} NRW-Fotospots werden vollständig in der Vergleichstabelle unten angezeigt.
       </p>
     </noscript>
   </div>
@@ -139,11 +139,11 @@ const filterGroups = [
     <div class="nrw-spot-cta__copy">
       <strong class="nrw-spot-cta__title">Wunsch-Spot gefunden?</strong>
       <p class="nrw-spot-cta__text">
-        Schick mir Fahrzeugmodell, Lackfarbe und Wunschregion in NRW – ich prüfe Zufahrt, Lichtfenster und Ausweichfläche vorab.
+        Schick mir Fahrzeugmodell, Lackfarbe und Wunschregion in NRW. Ich prüfe Zufahrt, Lichtfenster und Ausweichfläche vorab.
       </p>
     </div>
     <a class="nrw-spot-cta__link" href="/autofotografie-duesseldorf.html#anfrage">
-      Auto-Shooting anfragen <span aria-hidden="true">→</span>
+      Auto-Shooting anfragen
     </a>
   </div>
 </div>
@@ -623,25 +623,25 @@ const filterGroups = [
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 44px;
+    min-height: 52px;
     min-width: 44px;
-    padding: 12px 20px;
-    border: 1px solid #cf392e;
-    background: #cf392e;
-    color: #ffffff !important;
+    padding: 0 24px;
+    border: 1px solid #f3f5ef;
+    background: #f3f5ef;
+    color: #101217 !important;
     text-decoration: none !important;
-    font: 600 12px/1.2 var(--mono);
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    font: 600 16px/1.2 var(--font);
+    letter-spacing: 0;
+    text-transform: none;
     overflow-wrap: normal;
     white-space: nowrap;
     transition: background-color .18s ease, border-color .18s ease, color .18s ease;
   }
   body .journal-editorial .nrw-spot-cta__link:hover,
   body .journal-editorial .nrw-spot-cta__link:focus-visible {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: #101217 !important;
+    background: transparent;
+    border-color: #f3f5ef;
+    color: #f3f5ef !important;
   }
   body .journal-editorial .nrw-spot-cta__link:focus-visible {
     outline: 2px solid #cf392e;

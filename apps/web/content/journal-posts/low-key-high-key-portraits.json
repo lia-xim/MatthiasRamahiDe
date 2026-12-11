@@ -72,7 +72,7 @@
     {
       "_template": "textBlock",
       "headline": "Low-Key: kontrolliertes statt schwaches Licht",
-      "body": "Für Low-Key brauchst du kein dunkles Studio. Entscheidend ist streng gelenktes Licht. Positioniere eine Softbox mit Wabe oder einen kleinen Reflektor nah seitlich neben der Person und vergrößere den Abstand zur Rückwand.\n\nDurch die Lichtabnahme über Distanz verliert die Wand deutlich an Helligkeit: Schon eine normale graue Bürowand wird im Foto sehr dunkel, während das Gesicht plastisch geformt bleibt."
+      "body": "Für Low-Key brauchst du kein dunkles Studio. Entscheidend ist streng gelenktes Licht. Positioniere eine Softbox mit Wabe oder einen kleinen Reflektor nah seitlich neben der Person und vergrößere den Abstand zur Rückwand.\n\nDurch die Lichtabnahme über Distanz verliert die Wand deutlich an Helligkeit: Schon eine normale graue Bürowand wird im Foto sehr dunkel, während das Gesicht plastisch geformt bleibt.\n\n### Trennung zwischen Person und Dunkelheit\nDie häufigste Schwäche von Low-Key-Aufnahmen ist fehlende Kontur. Dunkles Haar, schwarze Kleidung und dunkler Hintergrund verschmelzen schnell zu einer einzigen Fläche. Ein dezentes Kanten- oder Haarlicht von hinten zeichnet Schulter und Haare nach, ohne die Stimmung aufzuhellen. Alternativ hilft bereits ein Hintergrund in tiefem Dunkelgrau statt Pechschwarz.\n\nBelichte immer auf den hellsten wichtigen Hautton auf der Lichtseite. Wer knapp unterbelichtet und die Schatten später am Rechner hochzieht, handelt sich Farbrauschen und fleckige Hautübergänge ein."
     },
     {
       "_template": "imageSequence",
@@ -93,28 +93,13 @@
     },
     {
       "_template": "textBlock",
-      "headline": "Trennung zwischen Person und Dunkelheit",
-      "body": "Die häufigste Schwäche von Low-Key-Aufnahmen ist fehlende Kontur. Dunkles Haar, schwarze Kleidung und dunkler Hintergrund verschmelzen schnell zu einer einzigen Fläche. Ein dezentes Kanten- oder Haarlicht von hinten zeichnet Schulter und Haare nach, ohne die Stimmung aufzuhellen. Alternativ hilft bereits ein Hintergrund in tiefem Dunkelgrau statt Pechschwarz.\n\nBelichte immer auf den hellsten wichtigen Hautton auf der Lichtseite. Wer knapp unterbelichtet und die Schatten später am Rechner hochzieht, handelt sich Farbrauschen und fleckige Hautübergänge ein."
-    },
-    {
-      "_template": "textBlock",
       "headline": "High-Key: hell, aber nicht flach",
       "body": "High-Key-Portraits wirken leicht, offen und freundlich. Technisch sind sie oft anspruchsvoller als Low-Key, weil zwei Helligkeiten getrennt gesteuert werden müssen: der Hintergrund und die Person. Der Hintergrund wird meist eigenständig beleuchtet und liegt etwa ein bis zwei Blendenstufen über dem Gesicht, damit er gleichmäßig weiß erscheint. Die Person bekommt großes, weiches Licht, das Schatten aufhellt, ohne das Gesicht zu verflachen.\n\nEin zu heller Hintergrund hat eine Nebenwirkung: Er strahlt zurück in Richtung Kamera und um die Kanten der Person herum. Konturen werden weich, Kontrast und Farbsättigung sinken. Mehr Abstand zwischen Person und Hintergrund sowie ein Hintergrund, der nur so hell wie nötig ist, verhindern diesen Effekt. Dunkle Ankerpunkte wie Augen, Brauen, Haare oder ein Detail in der Kleidung geben dem hellen Bild Halt, damit es nicht wie eine überbelichtete Aufnahme wirkt."
     },
     {
       "_template": "textBlock",
-      "headline": "Belichtung und Kontrolle am Set",
-      "body": "Bei High-Key ist die Grenze zwischen gewollt weißem Hintergrund und ausgefressener Haut schmal. Die Überbelichtungswarnung der Kamera darf den Hintergrund markieren, nicht aber Stirn, Wangen oder Nase. Ein Testbild ohne Person zeigt, ob der Hintergrund gleichmäßig ausgeleuchtet ist; ein zweites mit Person zeigt, ob die Haut noch Struktur hat.\n\nFür beide Stile lohnt sich ein Blick auf das Histogramm statt nur auf das Kameradisplay. Displays wirken in dunkler Umgebung heller und im Tageslicht dunkler, als das Bild tatsächlich ist. Das Histogramm zeigt verlässlicher, ob die Tonwerte dort liegen, wo sie sein sollen. Die Rohdatei behält Reserven, aber sie ersetzt keine gezielte Belichtung am Set."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Welcher Stil passt zu welcher Nutzung?",
-      "body": "Low-Key passt zu Editorial-Strecken, Musiker- und Künstlerportraits sowie seriösen Charakterbildern. Bei sehr kleinen Profil-Avataren solltest du jedoch ausreichend Licht im Gesicht lassen, sonst verschwindet das Portrait in der kleinen Vorschau.\n\nHigh-Key eignet sich für zugängliche Teamseiten, freundliche Business-Profile und freigestellte Website-Elemente. Kombinierst du beide Ansätze in einer Firma, lege vorab fest, welcher Look auf der Website führt."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Typische Fehler",
-      "body": "Zwei Fehler tauchen am häufigsten auf: ein zu dunkel belichtetes Foto ohne Lichtreflex im Auge als vermeintliches Low-Key sowie ausgefressene Wangen durch zu hell reflektierendes Weiß hinter dem Modell beim High-Key.\n\nBeides lässt sich nachträglich mit Reglern kaum sauber retten. Lichtrichtung, Abstand zwischen Motiv und Hintergrundwand und der Kontrollblick aufs Histogramm werden am Set entschieden."
+      "headline": "Am Set entscheiden",
+      "body": "### Belichtung und Kontrolle am Set\nBei High-Key ist die Grenze zwischen gewollt weißem Hintergrund und ausgefressener Haut schmal. Die Überbelichtungswarnung der Kamera darf den Hintergrund markieren, nicht aber Stirn, Wangen oder Nase. Ein Testbild ohne Person zeigt, ob der Hintergrund gleichmäßig ausgeleuchtet ist; ein zweites mit Person zeigt, ob die Haut noch Struktur hat.\n\nFür beide Stile lohnt sich ein Blick auf das Histogramm statt nur auf das Kameradisplay. Displays wirken in dunkler Umgebung heller und im Tageslicht dunkler, als das Bild tatsächlich ist. Das Histogramm zeigt verlässlicher, ob die Tonwerte dort liegen, wo sie sein sollen. Die Rohdatei behält Reserven, aber sie ersetzt keine gezielte Belichtung am Set.\n\n### Welcher Stil passt zu welcher Nutzung?\nLow-Key passt zu Editorial-Strecken, Musiker- und Künstlerportraits sowie seriösen Charakterbildern. Bei sehr kleinen Profil-Avataren solltest du jedoch ausreichend Licht im Gesicht lassen, sonst verschwindet das Portrait in der kleinen Vorschau.\n\nHigh-Key eignet sich für zugängliche Teamseiten, freundliche Business-Profile und freigestellte Website-Elemente. Kombinierst du beide Ansätze in einer Firma, lege vorab fest, welcher Look auf der Website führt.\n\n### Typische Fehler\nZwei Fehler tauchen am häufigsten auf: ein zu dunkel belichtetes Foto ohne Lichtreflex im Auge als vermeintliches Low-Key sowie ausgefressene Wangen durch zu hell reflektierendes Weiß hinter dem Modell beim High-Key.\n\nBeides lässt sich nachträglich mit Reglern kaum sauber retten. Lichtrichtung, Abstand zwischen Motiv und Hintergrundwand und der Kontrollblick aufs Histogramm werden am Set entschieden."
     },
     {
       "_template": "linkList",

@@ -102,3 +102,18 @@ test('renders GFM pipe tables into responsive semantic tables with inline format
   assert.match(html, /<td><a href="\/autofotografie-duesseldorf\.html">Blaue Stunde<\/a><\/td>/)
   assert.match(html, /<td>Essen · Zollverein<\/td>/)
 })
+
+test('renders ### lines as subheadings and keeps the surrounding prose', () => {
+  const html = renderJournalBodyHtml('Einleitung zum Abschnitt.\n\n### Düsseldorf: Medienhafen\nGlas und Linien.\n\n### Essen\n- Zollverein\n- Ziegel')
+
+  assert.match(html, /^<p>Einleitung zum Abschnitt\.<\/p>/)
+  assert.match(html, /<h3>Düsseldorf: Medienhafen<\/h3>\n<p>Glas und Linien\.<\/p>/)
+  assert.match(html, /<h3>Essen<\/h3>\n<ul class="journal-list"><li>Zollverein<\/li><li>Ziegel<\/li><\/ul>/)
+})
+
+test('renders a table directly below a subheading', () => {
+  const html = renderJournalBodyHtml('### Startwerte\n| Motiv | ISO |\n| --- | --- |\n| Stand | 400 |')
+
+  assert.match(html, /^<h3>Startwerte<\/h3>\n<div class="journal-table-wrap"><table class="journal-table">/)
+  assert.match(html, /<td>Stand<\/td><td>400<\/td>|<td>Stand<\/td>\s*<td>400<\/td>/)
+})

@@ -275,31 +275,51 @@ export function renderJournalBodyHtml(body?: string, options: JournalMarkdownOpt
       .map((line) => line.trim())
       .filter(Boolean)
 
-    if (isMarkdownTable(lines)) {
-      htmlParts.push(renderMarkdownTableHtml(lines, options))
-      continue
+    // "### Zwischentitel" gliedert einen langen Abschnitt in Unterpunkte,
+    // statt jeden Gedanken als eigenen gleich grossen H2-Block zu setzen.
+    // Ein Zwischentitel darf direkt ueber einer Tabelle stehen.
+    const proseLines: string[] = []
+    const flushProse = () => {
+      if (proseLines.length === 0) return
+      const segment = proseLines.splice(0)
+      if (isMarkdownTable(segment)) htmlParts.push(renderMarkdownTableHtml(segment, options))
+      else htmlParts.push(...renderProseLines(segment, options))
     }
-
-    for (const run of groupBlockLines(lines)) {
-      if (run.kind === 'ul') {
-        const items = run.items.map((item) => `<li>${renderJournalInlineHtml(item, options)}</li>`).join('')
-        htmlParts.push(`<ul class="journal-list">${items}</ul>`)
-      } else if (run.kind === 'ol') {
-        const items = run.items.map((item) => `<li>${renderJournalInlineHtml(item, options)}</li>`).join('')
-        htmlParts.push(`<ol class="journal-list">${items}</ol>`)
-      } else if (run.kind === 'kv') {
-        const items = run.items
-          .map(
-            (item) =>
-              `<li><strong>${renderJournalInlineHtml(item.label, options)}:</strong> ${renderJournalInlineHtml(item.value, options)}</li>`,
-          )
-          .join('')
-        htmlParts.push(`<ul class="journal-list journal-list--kv">${items}</ul>`)
+    for (const line of lines) {
+      const heading = line.match(/^#{3}\s+(.+)$/)
+      if (heading) {
+        flushProse()
+        htmlParts.push(`<h3>${renderJournalInlineHtml(heading[1].trim(), options)}</h3>`)
       } else {
-        htmlParts.push(`<p>${renderJournalInlineHtml(run.lines.join(' '), options)}</p>`)
+        proseLines.push(line)
       }
     }
+    flushProse()
   }
 
   return htmlParts.join('\n')
+}
+
+function renderProseLines(lines: string[], options: JournalMarkdownOptions): string[] {
+  const htmlParts: string[] = []
+  for (const run of groupBlockLines(lines)) {
+    if (run.kind === 'ul') {
+      const items = run.items.map((item) => `<li>${renderJournalInlineHtml(item, options)}</li>`).join('')
+      htmlParts.push(`<ul class="journal-list">${items}</ul>`)
+    } else if (run.kind === 'ol') {
+      const items = run.items.map((item) => `<li>${renderJournalInlineHtml(item, options)}</li>`).join('')
+      htmlParts.push(`<ol class="journal-list">${items}</ol>`)
+    } else if (run.kind === 'kv') {
+      const items = run.items
+        .map(
+          (item) =>
+            `<li><strong>${renderJournalInlineHtml(item.label, options)}:</strong> ${renderJournalInlineHtml(item.value, options)}</li>`,
+        )
+        .join('')
+      htmlParts.push(`<ul class="journal-list journal-list--kv">${items}</ul>`)
+    } else {
+      htmlParts.push(`<p>${renderJournalInlineHtml(run.lines.join(' '), options)}</p>`)
+    }
+  }
+  return htmlParts
 }

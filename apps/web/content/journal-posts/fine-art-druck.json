@@ -56,21 +56,8 @@
     },
     {
       "_template": "textBlock",
-      "headline": "Papier und Trägermaterial passend zum Motiv wählen",
-      "style": "standard",
-      "body": "Jede Oberfläche verändert die Bildanmutung spürbar. Schwere matte Baumwollpapiere wie Hahnemühle Photo Rag schlucken hartes Raumlicht und eignen sich für Portraits, Architektur oder ruhige Herbstlandschaften, weil keine störenden Spiegelungen über dunklen Flächen entstehen.\n\nBarytpapiere bringen eine feine Oberflächenversiegelung und deutlich tieferes Schwarz mit. Sie tragen Metall, nassen Asphalt, Chromleisten und harte Kontraste wesentlich druckvoller. Für große Wandformate ohne schweren Glasrahmen sind matte Alu-Dibond-Kaschierungen eine robuste Alternative mit geringer Blendwirkung."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Farbmanagement, Kalibrierung und Softproof nutzen",
-      "style": "standard",
-      "body": "Die häufigste Enttäuschung beim Auspacken eines Prints sind abgesoffene Tiefen. Meist war der Monitor beim Bearbeiten deutlich heller eingestellt, als eine normal beleuchtete Wand je wirkt. Reduziere die Bildschirmhelligkeit beim Softproofen auf etwa 90 bis 120 cd/m² und aktiviere die Papierweiß-Simulation.\n\nLade vorab das exakte ICC-Profil deines Fachlabors und kontrolliere die Farbumfang-Warnung auf kritische Cyan- oder Magentatöne in Autolacken. Exportiere als 16-Bit-TIFF ohne aggressive JPEG-Kompression und lege je nach Kaschierung oder Passepartout 3 bis 5 Millimeter Randzugabe an."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Auflösung, Druckschärfe und Betrachtungsabstand",
-      "style": "standard",
-      "body": "Statt stur an 300 dpi festzuhalten, orientiert sich die sinnvolle Dateigröße am typischen Betrachtungsabstand. Ein Abzug im Format 20 x 30 cm landet oft dreißig Zentimeter vor den Augen. Hier sind volle 300 dpi sinnvoll.\n\nEin großes Wandbild im Format 120 x 80 cm betrachtet kaum jemand mit der Nasenspitze vor der Faser. Sauber aufgenommene RAW-Dateien mit 180 bis 220 dpi liefern hier detailreiche Ergebnisse, sofern die Ausgangsschärfe sitzt und speziell für das saugfähigere Papier nachgeschärft wird."
+      "headline": "Papier, Farbmanagement und Auflösung",
+      "body": "### Papier und Trägermaterial passend zum Motiv wählen\nJede Oberfläche verändert die Bildanmutung spürbar. Schwere matte Baumwollpapiere wie Hahnemühle Photo Rag schlucken hartes Raumlicht und eignen sich für Portraits, Architektur oder ruhige Herbstlandschaften, weil keine störenden Spiegelungen über dunklen Flächen entstehen.\n\nBarytpapiere bringen eine feine Oberflächenversiegelung und deutlich tieferes Schwarz mit. Sie tragen Metall, nassen Asphalt, Chromleisten und harte Kontraste wesentlich druckvoller. Für große Wandformate ohne schweren Glasrahmen sind matte Alu-Dibond-Kaschierungen eine robuste Alternative mit geringer Blendwirkung.\n\n### Farbmanagement, Kalibrierung und Softproof nutzen\nDie häufigste Enttäuschung beim Auspacken eines Prints sind abgesoffene Tiefen. Meist war der Monitor beim Bearbeiten deutlich heller eingestellt, als eine normal beleuchtete Wand je wirkt. Reduziere die Bildschirmhelligkeit beim Softproofen auf etwa 90 bis 120 cd/m² und aktiviere die Papierweiß-Simulation.\n\nLade vorab das exakte ICC-Profil deines Fachlabors und kontrolliere die Farbumfang-Warnung auf kritische Cyan- oder Magentatöne in Autolacken. Exportiere als 16-Bit-TIFF ohne aggressive JPEG-Kompression und lege je nach Kaschierung oder Passepartout 3 bis 5 Millimeter Randzugabe an.\n\n### Auflösung, Druckschärfe und Betrachtungsabstand\nStatt stur an 300 dpi festzuhalten, orientiert sich die sinnvolle Dateigröße am typischen Betrachtungsabstand. Ein Abzug im Format 20 x 30 cm landet oft dreißig Zentimeter vor den Augen. Hier sind volle 300 dpi sinnvoll.\n\nEin großes Wandbild im Format 120 x 80 cm betrachtet kaum jemand mit der Nasenspitze vor der Faser. Sauber aufgenommene RAW-Dateien mit 180 bis 220 dpi liefern hier detailreiche Ergebnisse, sofern die Ausgangsschärfe sitzt und speziell für das saugfähigere Papier nachgeschärft wird."
     },
     {
       "_template": "imageSequence",
@@ -96,21 +83,8 @@
     },
     {
       "_template": "textBlock",
-      "headline": "Probestreifen, Passepartout und Licht am Hängeort testen",
-      "style": "standard",
-      "body": "Bevor ein teurer Großdruck in den Versand geht, lohnt sich ein A4-Teststreifen mit Ausschnitten in Originalgröße inklusive Schattenpartie und hellem Himmel. Lege diesen Probestreifen direkt an die geplante Wand, einmal morgens im Tageslicht und einmal abends bei warmem Kunstlicht.\n\nWähle den Rahmen und ein säurefreies Passepartout erst anhand dieses Tests. Bei verglasten Rahmen verhindert entspiegeltes Museumsglas grüne Scheibenreflexe auf dunklen Motiven.\n\nAls praktischer Maßstab für Wandgrößen gilt zudem die Zwei-Drittel-Regel: Über einem zwei Meter breiten Sofa oder Sideboard wirkt ein Druck ab etwa 120 x 80 cm inklusive Rahmen ausgewogen, während kleinere 40 x 60 cm Abzüge dort verloren gehen und besser als gereihtes Paar funktionieren."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Häufige Fehler beim Wechsel vom Bildschirm aufs Papier",
-      "style": "standard",
-      "body": "Viele Drucke enttäuschen beim Auspacken, weil am voll aufgedrehten Laptop bearbeitet wurde. Auf einem Monitor mit 250 cd/m² leuchten dunkle Felgen oder Abendwolken noch klar durchzeichnet. Auf mattem Papier unter normalem Raumlicht laufen diese Schatten dagegen zu einer schwarzen Fläche zusammen.\n\nHebe dunkle Tiefenwerte im Softproof bei Bedarf um fünf bis zehn Punkte im Schwarzpunkt an und verzichte auf aggressive Sättigung in Knallrot oder Tiefblau außerhalb des CMYK-nahen Druckraums."
-    },
-    {
-      "_template": "textBlock",
-      "headline": "Praxis-Checkliste vor der finalen Druckfreigabe",
-      "style": "standard",
-      "body": "Prüfe vor dem Upload ans Fachlabor immer diese fünf Punkte:\n\n1. Farbprofil auf sRGB oder das ICC-Profil des Labors abgestimmt und als 16-Bit-TIFF verlustfrei exportiert.\n2. Papierweiß-Simulation im Softproof unter gedimmter Monitorhelligkeit kontrolliert.\n3. Beschnittzugabe von 3 bis 5 Millimetern bei randloser Kaschierung auf Alu-Dibond berücksichtigt.\n4. Schärfung für das konkrete Papier gewählt (matte Baumwolle verlangt mehr Ausgabeschärfe als Baryt).\n5. Probestreifen im Zielformat vor großen Auflagen einmal im echten Tageslicht am Hängeort geprüft."
+      "headline": "Vor der Druckfreigabe",
+      "body": "### Probestreifen, Passepartout und Licht am Hängeort testen\nBevor ein teurer Großdruck in den Versand geht, lohnt sich ein A4-Teststreifen mit Ausschnitten in Originalgröße inklusive Schattenpartie und hellem Himmel. Lege diesen Probestreifen direkt an die geplante Wand, einmal morgens im Tageslicht und einmal abends bei warmem Kunstlicht.\n\nWähle den Rahmen und ein säurefreies Passepartout erst anhand dieses Tests. Bei verglasten Rahmen verhindert entspiegeltes Museumsglas grüne Scheibenreflexe auf dunklen Motiven.\n\nAls praktischer Maßstab für Wandgrößen gilt zudem die Zwei-Drittel-Regel: Über einem zwei Meter breiten Sofa oder Sideboard wirkt ein Druck ab etwa 120 x 80 cm inklusive Rahmen ausgewogen, während kleinere 40 x 60 cm Abzüge dort verloren gehen und besser als gereihtes Paar funktionieren.\n\n### Häufige Fehler beim Wechsel vom Bildschirm aufs Papier\nViele Drucke enttäuschen beim Auspacken, weil am voll aufgedrehten Laptop bearbeitet wurde. Auf einem Monitor mit 250 cd/m² leuchten dunkle Felgen oder Abendwolken noch klar durchzeichnet. Auf mattem Papier unter normalem Raumlicht laufen diese Schatten dagegen zu einer schwarzen Fläche zusammen.\n\nHebe dunkle Tiefenwerte im Softproof bei Bedarf um fünf bis zehn Punkte im Schwarzpunkt an und verzichte auf aggressive Sättigung in Knallrot oder Tiefblau außerhalb des CMYK-nahen Druckraums.\n\n### Praxis-Checkliste vor der finalen Druckfreigabe\nPrüfe vor dem Upload ans Fachlabor immer diese fünf Punkte:\n\n1. Farbprofil auf sRGB oder das ICC-Profil des Labors abgestimmt und als 16-Bit-TIFF verlustfrei exportiert.\n2. Papierweiß-Simulation im Softproof unter gedimmter Monitorhelligkeit kontrolliert.\n3. Beschnittzugabe von 3 bis 5 Millimetern bei randloser Kaschierung auf Alu-Dibond berücksichtigt.\n4. Schärfung für das konkrete Papier gewählt (matte Baumwolle verlangt mehr Ausgabeschärfe als Baryt).\n5. Probestreifen im Zielformat vor großen Auflagen einmal im echten Tageslicht am Hängeort geprüft."
     },
     {
       "_template": "linkList",
