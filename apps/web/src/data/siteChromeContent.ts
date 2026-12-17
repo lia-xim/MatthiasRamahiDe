@@ -78,7 +78,7 @@ export const siteChromeContent = {
     siteUrl: 'https://matthiasramahi.de',
     locale: 'de_DE',
     ownerName: 'Matthias Ramahi',
-    email: 'info@matthiasramahi.de',
+    email: 'matthias.ramahi@gmail.com',
     phone: '+49 176 42 44 98 58',
     instagramUrl: 'https://www.instagram.com/mathewspictures/',
     defaultMetaTitle: 'Matthias Ramahi — Fotografie Düsseldorf & NRW',
@@ -92,7 +92,7 @@ export const siteChromeContent = {
     statement:
       'Fotografie aus Erkrath bei Düsseldorf für Marke, Sammlung und Druck. Fahrzeuge und Menschen fotografiere ich vor Ort in ganz NRW, Landschaft gibt es als Fine-Art-Druck.',
     aboutLink: { label: 'Über mich', href: 'ueber-mich.html' },
-    email: 'info@matthiasramahi.de',
+    email: 'matthias.ramahi@gmail.com',
     phone: '+49 176 42 44 98 58',
     phoneHref: 'tel:+4917642449858',
     locationLabel: 'Düsseldorf · NRW',

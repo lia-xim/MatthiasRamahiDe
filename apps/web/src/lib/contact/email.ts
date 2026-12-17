@@ -41,7 +41,7 @@ type SendResult = {
   error?: string
 }
 
-const defaultAdminEmail = 'info@matthiasramahi.de'
+const defaultAdminEmail = 'matthias.ramahi@gmail.com'
 const defaultFrom = 'Matthias Ramahi <anfrage@matthiasramahi.de>'
 const maxFieldLength = 2_000
 const maxMessageLength = 8_000
