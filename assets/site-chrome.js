@@ -863,7 +863,7 @@
               '<h2>' + headline + '</h2>' +
               '<p class="mr-contact__lead">' + lead + '</p>' +
               '<div class="mr-contact__direct" aria-label="Direkter Kontakt">' +
-                '<a class="mr-contact__direct-link" href="mailto:matthias.ramahi@gmail.com?subject=' + encodeURIComponent(subject) + '" data-cta-role="contact-direct-mail"><span>E-Mail</span><strong>matthias.ramahi@gmail.com</strong></a>' +
+                '<a class="mr-contact__direct-link" href="mailto:info@matthiasramahi.de?subject=' + encodeURIComponent(subject) + '" data-cta-role="contact-direct-mail"><span>E-Mail</span><strong>info@matthiasramahi.de</strong></a>' +
                 '<a class="mr-contact__direct-link" href="tel:+4917642449858" data-cta-role="contact-direct-phone"><span>Telefon</span><strong>+49 176 42 44 98 58</strong></a>' +
                 '<a class="mr-contact__direct-link" href="https://www.instagram.com/mathewspictures/" target="_blank" rel="noopener" data-cta-role="contact-direct-instagram"><span>Instagram</span><strong>@mathewspictures &#8599;</strong></a>' +
               '</div>' +
@@ -1039,7 +1039,7 @@
                 'Nutzung: ' + (data.use || 'Noch offen') + '\n' +
                 'Telefon: ' + (data.phone || 'Noch offen') + '\n\n' +
                 'Nachricht:\n' + data.message;
-              window.location.href = 'mailto:matthias.ramahi@gmail.com?subject=' +
+              window.location.href = 'mailto:info@matthiasramahi.de?subject=' +
                 encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
               trackConversionEvent('form_submit_fallback', {
                 form: 'mr-contact',
@@ -1067,7 +1067,7 @@
               'Telefon: ' + (data.phone || 'Noch offen') + '\n\n' +
               'Nachricht:\n' + data.message;
             setStatus('Mail-App wird geöffnet …', 'ok');
-            window.location.href = 'mailto:matthias.ramahi@gmail.com?subject=' +
+            window.location.href = 'mailto:info@matthiasramahi.de?subject=' +
               encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
             trackConversionEvent('form_submit_success', {
               form: 'mr-contact',

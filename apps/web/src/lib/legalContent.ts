@@ -61,7 +61,7 @@ export const legalContentByFile: Record<LegalLegacyFile, LegalContent> = {
             title: 'Matthias Ramahi – Fotograf',
             paragraphs: [
               'Kempener Straße 44<br>40699 Erkrath',
-              '<b>E-Mail:</b> <a href="mailto:matthias.ramahi@gmail.com">matthias.ramahi@gmail.com</a>',
+              '<b>E-Mail:</b> <a href="mailto:info@matthiasramahi.de">info@matthiasramahi.de</a>',
             ],
           },
         ],
@@ -199,7 +199,7 @@ export const legalContentByFile: Record<LegalLegacyFile, LegalContent> = {
             title: 'Matthias Ramahi',
             paragraphs: [
               'Kempener Straße 44<br>40699 Erkrath',
-              '<b>E-Mail:</b> <a href="mailto:matthias.ramahi@gmail.com">matthias.ramahi@gmail.com</a>',
+              '<b>E-Mail:</b> <a href="mailto:info@matthiasramahi.de">info@matthiasramahi.de</a>',
             ],
           },
         ],

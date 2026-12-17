@@ -35,7 +35,7 @@ export const brand = {
   hairStrong: 'rgba(244,246,240,0.20)',
   display: "'Neue Haas Grotesk Display','Sohne','Helvetica Neue','Helvetica',Arial,sans-serif",
   mono: "'JetBrains Mono','IBM Plex Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace",
-  email: 'matthias.ramahi@gmail.com',
+  email: 'info@matthiasramahi.de',
   phone: '+49 176 42 44 98 58',
   phoneHref: '+4917642449858',
   instagram: 'https://www.instagram.com/mathewspictures/',

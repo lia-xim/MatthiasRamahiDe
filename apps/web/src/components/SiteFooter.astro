@@ -3,7 +3,7 @@ import { getFooter, getNavigation, linkAttributes } from '../lib/payload'
 import { googleReviewUrl } from '../lib/reviewsContent'
 
 const [footer, navigation] = await Promise.all([getFooter(), getNavigation()])
-const email = footer?.email || 'matthias.ramahi@gmail.com'
+const email = footer?.email || 'info@matthiasramahi.de'
 const phone = footer?.phone || '+49 176 42 44 98 58'
 const location = footer?.locationLabel || 'Erkrath · Düsseldorf · NRW'
 const addressLine = 'Kempener Straße 44, 40699 Erkrath'
