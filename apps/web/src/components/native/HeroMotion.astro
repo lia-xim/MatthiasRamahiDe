@@ -20,7 +20,7 @@ import { versionStaticAssetSrcset, versionStaticAssetUrl } from '../../lib/cache
 import { lookupLocalThumb } from '../../data/localResponsiveThumbs'
 import { imageDimensions } from '../../lib/payload'
 
-type Slide = { src: string; mobile?: string; srcset?: string; width?: number; height?: number }
+type Slide = { src: string; free?: boolean; mobile?: string; srcset?: string; width?: number; height?: number }
 type SlideText = {
   titleLines?: string[]
   lead?: string
@@ -71,7 +71,16 @@ const slides = [...givenSlides, ...fromJson]
 // -960-Variante: die bekommen Handys automatisch.
 // Pfade bewusst ausgeschrieben: tools/sync-public-assets.mjs liefert nur
 // Dateien aus, die wörtlich im Quelltext stehen.
+// Motive, die den Platz der Überschrift brauchen: Solange so ein Bild steht,
+// rückt der Text kleiner nach oben links und der Verlauf wird heller
+// (.is-hm-free in hero-motion.css). Handys behalten den Text unten und bekommen
+// einen Hochformat-Zuschnitt, in dem das Motiv über dem Text steht.
+const freeSubjects = new Set(['/assets/optimized/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-2560.webp'])
 const mobileVariants: Record<string, string> = {
+  '/assets/optimized/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-2560.webp': '/assets/optimized/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-hochformat-960.webp',
+  '/assets/optimized/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-2560.webp': '/assets/optimized/motorrad-custom-fat-boy-hafenspitze-front-dsc4220-960.webp',
+  '/assets/optimized/motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-2560.webp': '/assets/optimized/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-960.webp',
+  '/assets/optimized/motorrad-custom-fat-boy-graffiti-front-dsc3453-2560.webp': '/assets/optimized/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-960.webp',
   '/assets/optimized/automobil-alpina-b8-front-1920.webp': '/assets/optimized/automobil-alpina-b8-front-960.webp',
   '/assets/optimized/automobil-alpina-b8-medienhafen-1920.webp': '/assets/optimized/automobil-alpina-b8-medienhafen-960.webp',
   '/assets/optimized/automobil-alpina-b8-rheinbruecke-1920.webp': '/assets/optimized/automobil-alpina-b8-rheinbruecke-960.webp',
@@ -105,6 +114,7 @@ const mobileFor = (src: string, index: number) => {
   return mobileVariants[clean] || (index > 0 ? lookupLocalThumb(clean)?.w760 : undefined)
 }
 for (const [index, slide] of slides.entries()) {
+  slide.free = freeSubjects.has(slide.src.split('?')[0])
   if (!slide.mobile && !slide.srcset) slide.mobile = mobileFor(slide.src, index)
   if (!slide.width || !slide.height) {
     const thumb = lookupLocalThumb(slide.src)
@@ -150,7 +160,7 @@ const first = slides[0]
           </div>
         ) : (
           <div
-            class="hm-slide"
+            class:list={['hm-slide', { 'hm-slide--free': slide.free }]}
             data-hm-src={slide.src}
             data-hm-mobile={slide.mobile || slide.src}
             data-hm-srcset={slide.srcset}
@@ -181,6 +191,8 @@ const first = slides[0]
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+  /* Bild mit freigestelltem Motiv: nur echte Handys nehmen den Hochformat-Zuschnitt */
+  var phone = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
   document.querySelectorAll('[data-hm]:not([data-hm-ready])').forEach(function (root) {
     root.setAttribute('data-hm-ready', '');
     var slides = Array.prototype.slice.call(root.querySelectorAll('.hm-slide'));
@@ -231,6 +243,33 @@ const first = slides[0]
       }, 650);
     }
 
+    /* Text für ein freies Motiv umsetzen: ausblenden, unsichtbar umstellen,
+       wieder einblenden. So springt nichts sichtbar. */
+    var freeTimer = 0;
+    function setFree(on) {
+      if (phone || !hero || hero.classList.contains('is-hm-free') === on) return;
+      var stage = hero.querySelector('.hero-stage');
+      if (!stage) return;
+      clearTimeout(freeTimer);
+      hero.classList.add('is-hm-shifting');
+      freeTimer = setTimeout(function () {
+        /* Kurz aus dem Layout nehmen, damit das Umsetzen nicht als Layout-Sprung (CLS) zählt */
+        var focused = stage.contains(document.activeElement) ? document.activeElement : null;
+        stage.style.display = 'none';
+        hero.classList.toggle('is-hm-free', on);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            stage.style.display = '';
+            if (window.mrFitHeadlines) window.mrFitHeadlines();
+            freeTimer = setTimeout(function () {
+              hero.classList.remove('is-hm-shifting');
+              if (focused) focused.focus({ preventScroll: true });
+            }, 280);
+          });
+        });
+      }, 420);
+    }
+
     function ensureSlideImages(slide) {
       if (!slide.hasAttribute('data-hm-src') || slide.querySelector('img')) return;
       var src = slide.getAttribute('data-hm-src');
@@ -277,7 +316,8 @@ const first = slides[0]
         if (!img.getAttribute('src')) {
           var srcset = img.getAttribute('data-hm-srcset');
           if (srcset) { img.sizes = '100vw'; img.srcset = srcset; }
-          img.src = small ? img.getAttribute('data-hm-mobile') : img.getAttribute('data-hm-src');
+          var useMobile = img.closest('.hm-slide--free') ? phone : small;
+          img.src = useMobile ? img.getAttribute('data-hm-mobile') : img.getAttribute('data-hm-src');
         }
       });
     }
@@ -294,6 +334,7 @@ const first = slides[0]
         thumbs.forEach(function (thumb, n) { thumb.classList.toggle('is-active', n === next); });
         if (counter) counter.textContent = String(next + 1).padStart(2, '0');
         swapText(next);
+        setFree(cur.classList.contains('hm-slide--free'));
         index = next;
         setTimeout(function () {
           prev.classList.remove('is-leaving');

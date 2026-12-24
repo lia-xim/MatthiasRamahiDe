@@ -6,11 +6,41 @@
   "publishedAt": "2026-05-28T19:07:35.962Z",
   "category": "content/portfolio-categories/motorrad.json",
   "excerpt": "Kraft im Schnitt.",
-  "coverImage": "/uploads/payload/_DSC6968.webp",
+  "coverImage": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225.webp",
   "gallery": [
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225.webp",
+      "caption": "Custom Harley-Davidson Fat Boy am Abend vor der Hafenspitze",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2.webp",
+      "caption": "Tank, Motor und Lenker vor warmem Licht",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-heck-graffiti-dsc3972.webp",
+      "caption": "Hinterrad, Auspuff und Tank vor einer Graffitiwand",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp",
+      "caption": "Custom Fat Boy im Profil vor einem beleuchteten Eingang",
+      "role": "sequence"
+    },
     {
       "image": "/uploads/payload/_DSC6968.webp",
       "caption": "Motorrad-Gesamtansicht – klare Silhouette und gesetztes Licht",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-dsc3453.webp",
+      "caption": "Custom Fat Boy aus tiefer Perspektive",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-hinterrad-dsc4405.webp",
+      "caption": "Hinterrad mit kupferfarbenen Akzenten",
       "role": "sequence"
     },
     {
@@ -19,23 +49,13 @@
       "role": "sequence"
     },
     {
-      "image": "/uploads/payload/_DSC6982-1.webp",
-      "caption": "Motorrad-Detailaufnahme – Front, Gabel und Mechanik im Abendlicht",
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-tief-dsc4026.webp",
+      "caption": "Custom Harley-Davidson vor der erleuchteten Hafenspitze",
       "role": "sequence"
     },
     {
-      "image": "/uploads/payload/_DSC6979.webp",
-      "caption": "Kawasaki Ninja im Abendlicht – ruhiger Bildaufbau",
-      "role": "sequence"
-    },
-    {
-      "image": "/uploads/payload/_DSC7025.webp",
-      "caption": "Motorrad im Straßenumfeld – klare Linienführung",
-      "role": "sequence"
-    },
-    {
-      "image": "/uploads/payload/_DSC7039.webp",
-      "caption": "KTM Duke in Heckansicht – kantige Linien und Lichtführung",
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-graffiti-portrait-dsc3732.webp",
+      "caption": "Custom Harley-Davidson vor einem Graffiti-Portrait",
       "role": "sequence"
     },
     {
@@ -44,23 +64,43 @@
       "role": "sequence"
     },
     {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380.webp",
+      "caption": "Custom Harley-Davidson vor einem beleuchteten Weihnachtsbaum",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-heck-glasfassade-dsc4287.webp",
+      "caption": "Breiter Hinterreifen vor einer Glasfassade",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-motor-dsc3766.webp",
+      "caption": "V2-Motor und Tank im Detail",
+      "role": "sequence"
+    },
+    {
       "image": "/uploads/payload/20250209-DSC00687.webp",
       "caption": "Kawasaki Ninja mit Fahrer – Biker-Portrait bei Nacht",
       "role": "sequence"
     },
     {
-      "image": "/uploads/payload/20250209-DSC00694.webp",
-      "caption": "Kawasaki Ninja im Seitenprofil – Nachtaufnahme",
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-graffiti-schraeg-dsc3485.webp",
+      "caption": "Custom Fat Boy schräg von vorn vor Graffiti",
       "role": "sequence"
     },
     {
-      "image": "/uploads/payload/20250209-DSC00697.webp",
-      "caption": "Kawasaki Ninja Materialdetail – Verkleidung und Mechanik",
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-ruecklicht-dsc4415.webp",
+      "caption": "Rücklicht über dem Hinterreifen",
       "role": "sequence"
     },
     {
-      "image": "/uploads/payload/20250209-DSC00699.webp",
-      "caption": "Kawasaki Ninja in Heckansicht – Nachtaufnahme",
+      "image": "/uploads/payload/_DSC6982-1.webp",
+      "caption": "Motorrad-Detailaufnahme – Front, Gabel und Mechanik im Abendlicht",
+      "role": "sequence"
+    },
+    {
+      "image": "/assets/portfolio/motorrad-custom-fat-boy-medienhafen-gehry-dsc4326.webp",
+      "caption": "Custom Harley-Davidson vor den Gehry-Bauten im Medienhafen",
       "role": "sequence"
     },
     {
@@ -131,7 +171,7 @@
     "internalLinkAnchors": [],
     "canonicalUrl": "https://matthiasramahi.de/portfolio/portfolio-auswahl-motorrad",
     "legacyUrl": "portfolio.html",
-    "ogImage": "/uploads/payload/_DSC6968.webp",
+    "ogImage": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225.webp",
     "noIndex": false,
     "focusKeyword": "Motorrad Portfolio-Auswahl",
     "searchIntent": "Referenzprüfung: Nutzer möchten Bildstil, Qualität und Einsatzmöglichkeiten der Serie Motorrad Portfolio-Auswahl einschätzen."

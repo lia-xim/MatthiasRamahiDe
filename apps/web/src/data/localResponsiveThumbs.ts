@@ -291,12 +291,6 @@ export const localResponsiveThumbs: Record<string, LocalThumbEntry> = {
     "width": 960,
     "height": 1440
   },
-  "/assets/optimized/assets-photos-motorrad-480.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-760.webp",
-    "width": 480,
-    "height": 720
-  },
   "/assets/optimized/assets-photos-motorrad-720.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-760.webp",
@@ -318,26 +312,20 @@ export const localResponsiveThumbs: Record<string, LocalThumbEntry> = {
   "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-480.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-760.webp",
-    "width": 960,
-    "height": 1706
+    "width": 720,
+    "height": 1280
   },
   "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-760.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-760.webp",
-    "width": 960,
-    "height": 1706
+    "width": 720,
+    "height": 1280
   },
   "/assets/optimized/assets-photos-motorrad-duke-720.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-760.webp",
     "width": 720,
     "height": 1280
-  },
-  "/assets/optimized/assets-photos-motorrad-duke-960.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-duke-760.webp",
-    "width": 960,
-    "height": 1706
   },
   "/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp",
@@ -348,44 +336,20 @@ export const localResponsiveThumbs: Record<string, LocalThumbEntry> = {
   "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-760.webp",
-    "width": 960,
-    "height": 1440
+    "width": 720,
+    "height": 1080
   },
   "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-760.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-760.webp",
-    "width": 960,
-    "height": 1440
+    "width": 720,
+    "height": 1080
   },
   "/assets/optimized/assets-photos-motorrad-ninja-road-720.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp",
     "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-760.webp",
     "width": 720,
     "height": 1080
-  },
-  "/assets/optimized/assets-photos-motorrad-ninja-road-960.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-road-760.webp",
-    "width": 960,
-    "height": 1440
-  },
-  "/assets/optimized/assets-photos-motorrad-ninja-studio-1920.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-760.webp",
-    "width": 1920,
-    "height": 2880
-  },
-  "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-480.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-760.webp",
-    "width": 1920,
-    "height": 2880
-  },
-  "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-760.webp": {
-    "w480": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-480.webp",
-    "w760": "/assets/optimized/grid/optimized-assets-photos-motorrad-ninja-studio-760.webp",
-    "width": 1920,
-    "height": 2880
   },
   "/assets/optimized/assets-photos-oldtimer-stage-1280.webp": {
     "w480": "/assets/optimized/grid/optimized-assets-photos-oldtimer-stage-480.webp",
@@ -1106,6 +1070,24 @@ export const localResponsiveThumbs: Record<string, LocalThumbEntry> = {
     "w760": "/assets/optimized/grid/optimized-matthias-ramahi-portrait-760.webp",
     "width": 720,
     "height": 850
+  },
+  "/assets/optimized/motorrad-custom-fat-boy-hafenspitze-front-dsc4220-960.webp": {
+    "w480": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 960,
+    "height": 1440
+  },
+  "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp": {
+    "w480": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 960,
+    "height": 1440
+  },
+  "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp": {
+    "w480": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/optimized-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 960,
+    "height": 1440
   },
   "/assets/optimized/mpik8b82-dsc3879-1280.webp": {
     "w480": "/assets/optimized/grid/optimized-mpik8b82-dsc3879-480.webp",
@@ -3528,6 +3510,774 @@ export const localResponsiveThumbs: Record<string, LocalThumbEntry> = {
   "/assets/portfolio/thumbs/automobil-porsche-911-schloss-bensberg-dsc6223.webp": {
     "w480": "/assets/optimized/grid/portfolio-automobil-porsche-911-schloss-bensberg-dsc6223-480.webp",
     "w760": "/assets/optimized/grid/portfolio-automobil-porsche-911-schloss-bensberg-dsc6223-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-front-tief-dsc3823.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-front-tief-dsc3823.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-front-tief-dsc3823-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-blick-dsc3791.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-blick-dsc3791.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-blick-dsc3791-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-dsc3453.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-front-dsc3453.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-dsc3453-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-hochformat-dsc3704.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-hochformat-dsc3704.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-hochformat-dsc3704-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-portrait-dsc3732.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-portrait-dsc3732.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-portrait-dsc3732-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-graffiti-schraeg-dsc3485.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-graffiti-schraeg-dsc3485.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hafenspitze-abend-dsc4225.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-abend-dsc4225-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-760.webp",
+    "width": 1920,
+    "height": 1536
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-760.webp",
+    "width": 1920,
+    "height": 1536
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-760.webp",
+    "width": 1920,
+    "height": 1536
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-fassade-dsc4019-760.webp",
+    "width": 1920,
+    "height": 1536
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-front-dsc4220.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hafenspitze-front-dsc4220.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-tief-dsc4026.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hafenspitze-tief-dsc4026.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-heck-glasfassade-dsc4287.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-heck-glasfassade-dsc4287.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-heck-graffiti-dsc3972.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-heck-graffiti-dsc3972.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-heck-hafen-dsc4033.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-heck-hafen-dsc4033.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-hafen-dsc4033-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-hinterrad-dsc4405.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-hinterrad-dsc4405.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hinterrad-dsc4405-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-lenker-dsc4188.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-lenker-dsc4188.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-lenker-dsc4188-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-luftfilter-dsc3576.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-luftfilter-dsc3576.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-luftfilter-dsc3576-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-medienhafen-gehry-dsc4326.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-medienhafen-gehry-dsc4326.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-gehry-dsc4326-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-hyatt-dsc4132-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-medienhafen-lichterbaum-dsc4380-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-motor-dsc3766.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-motor-dsc3766.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-motor-dsc3766-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-profil-front-dsc4279.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-profil-front-dsc4279.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-front-dsc4279-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-profil-treppe-dsc4273.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-profil-treppe-dsc4273.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-profil-treppe-dsc4273-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-rahmendetail-dsc4184.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-rahmendetail-dsc4184.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-rahmendetail-dsc4184-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-ruecklicht-dsc4415.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-ruecklicht-dsc4415.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-ruecklicht-dsc4415-760.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-sitzbank-dsc3698.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-sitzbank-dsc3698.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-sitzbank-dsc3698-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-tacho-dsc3679.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-tacho-dsc3679.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tacho-dsc3679-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-tank-motor-dsc4182.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-tank-motor-dsc4182.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-motor-dsc4182-760.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-tankkonsole-dsc3554.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-tankkonsole-dsc3554.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tankkonsole-dsc3554-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/motorrad-custom-fat-boy-vorderrad-dsc4269.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-480.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-760.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-760.webp",
+    "width": 1920,
+    "height": 1280
+  },
+  "/assets/portfolio/thumbs/motorrad-custom-fat-boy-vorderrad-dsc4269.webp": {
+    "w480": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-480.webp",
+    "w760": "/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-vorderrad-dsc4269-760.webp",
     "width": 1920,
     "height": 1280
   },

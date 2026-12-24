@@ -67,6 +67,17 @@
       "secondaryHref": "/portfolio.html"
     },
     {
+      "image": "/assets/optimized/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-2560.webp",
+      "headlineLine1": "Motorrad",
+      "headlineLine2": "Fotografie",
+      "lead": "Maschine, Haltung und Mechanik als konzentrierte Bildstrecke.",
+      "durationSec": 7,
+      "primaryLabel": "Projekt anfragen",
+      "primaryHref": "#anfrage",
+      "secondaryLabel": "Arbeiten ansehen",
+      "secondaryHref": "/portfolio.html"
+    },
+    {
       "image": "/assets/optimized/architektur-wien-parlament-1920.webp",
       "headlineLine1": "Landschafts",
       "headlineLine2": "Fotografie",
@@ -126,17 +137,6 @@
       "headlineLine1": "Sportwagen",
       "headlineLine2": "Fotografie",
       "lead": "Performance, Form und Details ohne austauschbaren Showroom-Look.",
-      "durationSec": 7,
-      "primaryLabel": "Projekt anfragen",
-      "primaryHref": "#anfrage",
-      "secondaryLabel": "Arbeiten ansehen",
-      "secondaryHref": "/portfolio.html"
-    },
-    {
-      "image": "/uploads/payload/_DSC6982-1.webp",
-      "headlineLine1": "Motorrad",
-      "headlineLine2": "Fotografie",
-      "lead": "Maschine, Haltung und Mechanik als konzentrierte Bildstrecke.",
       "durationSec": 7,
       "primaryLabel": "Projekt anfragen",
       "primaryHref": "#anfrage",
@@ -260,7 +260,7 @@
         "href": "/oldtimer-fotografie.html"
       },
       {
-        "image": "/uploads/payload/assets-photos-motorrad-1920.webp",
+        "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-front-dsc4220.webp",
         "title": "Motorrad",
         "href": "/motorrad-fotografie.html"
       },

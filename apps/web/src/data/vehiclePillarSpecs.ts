@@ -163,8 +163,8 @@ export const vehiclePillarSpecs: Record<VehicleDisciplineKey, VehiclePillarSpec>
       {
         title: 'Bike, Stil & Bildtypen abstimmen',
         text: 'Wir klären Modell oder Custom-Umbau, gewünschte Module (Stand, Details, Biker-Portrait, Pan-Shots/Action oder Nacht/Lightpainting) und wofür die Serie genutzt wird.',
-        image: '/assets/journal/motorrad-kawasaki-ninja-20250309-dsc00441.webp',
-        alt: 'Kawasaki Ninja in der Heckansicht vor hellem Himmel',
+        image: '/assets/portfolio/motorrad-custom-fat-boy-lenker-dsc4188.webp',
+        alt: 'Hoher Lenker mit Spiegeln und Griffen an einem Custom Bike',
       },
       {
         title: 'Spots, Strecken & Licht in NRW wählen',
@@ -181,8 +181,8 @@ export const vehiclePillarSpecs: Record<VehicleDisciplineKey, VehiclePillarSpec>
       {
         title: 'Serie in Quer- & Hochformat geliefert',
         text: 'Einheitlich bearbeitet und sortiert nach Stand, Detail, Fahrer und Action, als Online-Galerie (z. B. Google Drive) für Website, Inserat, 9:16-Social und optional als Fine-Art-Print.',
-        image: '/uploads/payload/20250311-DSC00587-1100x434.webp',
-        alt: 'Düsseldorfer Rheinufer bei Nacht',
+        image: '/assets/portfolio/motorrad-custom-fat-boy-tacho-dsc3679.webp',
+        alt: 'Rundtacho auf der Tankkonsole einer Harley-Davidson Fat Boy',
       },
     ],
     scopeHeading: 'Rahmen, Umfang & Lieferung',

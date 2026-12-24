@@ -19,7 +19,8 @@ import { mergeAuthoredLocalSeoContent } from '../../lib/authoredSeoContent'
 import { curateFamilyClusterLinks } from '../../lib/familyClusterLinks'
 import { cmsHeroTitleFitStyle, splitCmsHeroTitleLines, splitHeroTitleLines } from '../../lib/heroTitleLines'
 import { keywordFocusCopyForSlug } from '../../lib/localSeoFamilyContent'
-import { familyHeroCopy, familyVisualSlots, getFamilyVisualSourceDoc } from '../../lib/localSeoFamilyVisuals'
+import { motorradVisualsFor } from '../../data/motorradVisuals'
+import { familyHeroCopy, getFamilyVisualSourceDoc } from '../../lib/localSeoFamilyVisuals'
 import { getLegacyBackedDoc, type PayloadDoc } from '../../lib/payload'
 import { splitTrailingEmphasis } from '../../lib/splitTrailingEmphasis'
 import { tinaAttrs } from '../../lib/tinaFieldAttrs'
@@ -111,71 +112,28 @@ const defaultContactLead = isParentPage
 
 const contactLead = keywordFocusCopy?.contactLead || defaultContactLead
 
-// CMS-Bild-Overrides pro Sektion (Tab „Themen-Sektionen"): 6 Modul-Karten aus
-// shootingStyles[i].image (Slots 3–8), 6 Galerie-Kacheln aus portfolioTiles[i].image
-// (Slots 9–14). Hero-Slots 0–2 bleiben über Hero-/Teaser-Bild. Leer → Fallback.
-const sectionImageOverrides = [
-  doc?.heroPanels?.[0]?.image || visualDoc?.heroPanels?.[0]?.image,
-  doc?.heroPanels?.[1]?.image || visualDoc?.heroPanels?.[1]?.image,
-  doc?.heroPanels?.[2]?.image || visualDoc?.heroPanels?.[2]?.image,
-  ...Array.from({ length: 6 }, (_, index) => index === 0
-    ? doc?.statement?.image || visualDoc?.statement?.image || doc?.shootingStyles?.[index]?.image || visualDoc?.shootingStyles?.[index]?.image
-    : doc?.shootingStyles?.[index]?.image || visualDoc?.shootingStyles?.[index]?.image),
-  ...Array.from({ length: 6 }, (_, index) => doc?.portfolioTiles?.[index]?.image || visualDoc?.portfolioTiles?.[index]?.image),
+// Bilder: Was auf dieser Seite im CMS gepflegt ist (Hero-Bilder, Bildtypen,
+// Galerie), hat Vorrang. Leere Felder füllt der Bildsatz aus motorradVisuals.ts.
+const heroPanelImages = (doc?.heroPanels || []).map((entry) => entry?.image).filter(Boolean)
+const visuals = motorradVisualsFor(legacyFile, {
+  hero: heroPanelImages.length ? heroPanelImages : (doc?.heroSlides || []).map((entry) => entry?.image),
+  gallery: (doc?.portfolioTiles || []).map((entry) => entry?.image),
+  modules: (doc?.shootingStyles || []).map((entry) => entry?.image),
+})
+const heroSlides = visuals.hero
+const galleryLayout = [
+  { className: 'po-tile--wide', sizes: '(max-width:900px) 100vw, 66vw' },
+  { className: 'po-tile--tall', sizes: '(max-width:900px) 50vw, 33vw' },
+  { className: '', sizes: '(max-width:900px) 50vw, 33vw' },
+  { className: '', sizes: '(max-width:900px) 50vw, 33vw' },
+  { className: '', sizes: '(max-width:900px) 50vw, 33vw' },
+  { className: 'po-tile--tall', sizes: '(max-width:900px) 50vw, 33vw' },
+  { className: 'po-tile--wide', sizes: '(max-width:900px) 100vw, 66vw' },
+  { className: 'po-tile--wide', sizes: '(max-width:900px) 100vw, 66vw' },
+  { className: 'po-tile--tall', sizes: '(max-width:900px) 100vw, 33vw' },
 ]
-const visualSlots = familyVisualSlots(visualDoc, [
-  { alt: 'Motorrad Stand und Silhouette', full: '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', mobile: '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', src: '/assets/optimized/assets-photos-motorrad-ninja-road-960.webp', width: 960, height: 1440 },
-  { alt: 'Motorrad mit Fahrer', full: '/assets/optimized/assets-photos-motorrad-duke-1920.webp', mobile: '/assets/optimized/assets-photos-motorrad-duke-720.webp', src: '/assets/optimized/assets-photos-motorrad-duke-960.webp', width: 960, height: 1706 },
-  { alt: 'Motorrad Strasse', full: '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', mobile: '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', src: '/assets/optimized/assets-photos-motorrad-ninja-road-960.webp', width: 960, height: 1440 },
-  { alt: 'Motorrad Stand & Silhouette', full: '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', src: '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Detail', full: '/assets/optimized/assets-portfolio-dsc3892-1920.webp', src: '/assets/portfolio/thumbs/_DSC3892.webp', width: 720, height: 480 },
-  { alt: 'Motorrad mit Fahrer', full: '/assets/optimized/assets-photos-motorrad-duke-1920.webp', src: '/assets/optimized/assets-photos-motorrad-duke-720.webp', width: 720, height: 1280 },
-  { alt: 'Motorrad Schräglage und Kurve', full: '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', src: '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Cinematic', full: '/assets/optimized/assets-portfolio-dsc2986-1920.webp', src: '/assets/portfolio/thumbs/_DSC2986.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Social & Vertical', full: '/assets/portfolio/_DSC9301-Enhanced-NR.webp', src: '/assets/portfolio/thumbs/_DSC9301-Enhanced-NR.webp', width: 720, height: 900 },
-  { alt: 'Motorrad Hero-Motiv', full: '/assets/optimized/assets-photos-motorrad-1920.webp', src: '/assets/optimized/assets-photos-motorrad-720.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Detail', full: '/assets/optimized/assets-portfolio-dsc3892-1920.webp', src: '/assets/portfolio/thumbs/_DSC3892.webp', width: 720, height: 480 },
-  { alt: 'Motorrad in Werkstatt', full: '/assets/optimized/assets-portfolio-dsc2986-1920.webp', src: '/assets/portfolio/thumbs/_DSC2986.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Vertical', full: '/assets/portfolio/_DSC9301-Enhanced-NR.webp', src: '/assets/portfolio/thumbs/_DSC9301-Enhanced-NR.webp', width: 720, height: 900 },
-  { alt: 'Motorrad Profil', full: '/assets/portfolio/_DSC9321-Enhanced-NR.webp', src: '/assets/portfolio/thumbs/_DSC9321-Enhanced-NR.webp', width: 720, height: 1080 },
-  { alt: 'Motorrad Cinematic', full: '/assets/optimized/assets-portfolio-dsc3878-1920.webp', src: '/assets/portfolio/thumbs/_DSC3878.webp', width: 720, height: 480 },
-], sectionImageOverrides)
-
-// Hero slides — the brand signature has to stay razor-sharp on retina phones.
-// A full-bleed 100vw hero on a DPR 2-3 screen needs a high-res candidate, so the
-// fallback srcset must only reference variants that actually exist in public assets.
-const optimizedAsset = (fileName: string) => `/assets/optimized/${fileName}`
-const heroLadder = (base: string, widths: number[]) =>
-  widths.map((w) => `${optimizedAsset(`${base}-${w}.webp`)} ${w}w`).join(', ')
-const heroHasHiRes = (srcset: string) => /(?:1280|1440|1600|1920|2048|2560)w/.test(srcset)
-const heroSlide = (slot: (typeof visualSlots)[number], base: string, widths: number[], fallbackWidth = 1920) =>
-  heroHasHiRes(slot.srcset)
-    ? { src: slot.src, srcset: slot.srcset }
-    : { src: optimizedAsset(`${base}-${fallbackWidth}.webp`), srcset: heroLadder(base, widths) }
-const motorradExtraSlides: Array<{ src: string; srcset?: string }> = [
-  { src: '/assets/optimized/assets-photos-motorrad-1920.webp', srcset: heroLadder('assets-photos-motorrad', [720, 960, 1920]) },
-  { src: '/assets/optimized/assets-photos-motorrad-ninja-studio-1920.webp' },
-  { src: '/assets/optimized/assets-portfolio-dsc3892-1920.webp' },
-  { src: '/assets/optimized/assets-portfolio-dsc2986-1920.webp' },
-  { src: '/assets/portfolio/_DSC9321-Enhanced-NR.webp' },
-]
-const heroSlidesSeen = new Set<string>()
-const heroSlides = [
-  heroSlide(visualSlots[0], 'assets-photos-motorrad-ninja-road', [720, 960, 1920]),
-  heroSlide(visualSlots[1], 'assets-photos-motorrad-duke', [720, 960, 1920]),
-  ...motorradExtraSlides,
-]
-  .filter((slide) => {
-    if (!slide?.src || heroSlidesSeen.has(slide.src)) return false
-    heroSlidesSeen.add(slide.src)
-    return true
-  })
-  .slice(0, 7)
-
-// Module/gallery images carried no srcset/sizes before, so they always loaded the
-// single (often thumbnail) `src` and went soft when scaled up. Emit the CMS srcset
-// when present, otherwise synthesise one from the large `full` source.
-const slotSrcset = (slot: (typeof visualSlots)[number]) => slot.srcset || `${slot.full} 1920w`
+const galleryTiles = visuals.gallery.map((image, index) => ({ ...image, ...galleryLayout[index] }))
+const [shootLead, ...shootDetails] = visuals.shoot
 
 const firstSectionTarget = ''
 const focusIntroHeadlineSource = cmsText(doc?.statement?.headline) || keywordFocusCopy?.pullHeadline || (isParentPage || isKeywordPage ? 'Geschwindigkeit und Leidenschaft' : `Motorrad in ${scope.label}`)
@@ -218,26 +176,32 @@ const defaultAudienceCards = [
   { title: 'Werkstätten & Händler', text: 'Wiedererkennbare Fahrzeugserien für Website, Inserat und Social Media.' },
   { title: 'Marken, Magazin & Kampagne', text: 'Editoriale Motive für Launches, redaktionelle Strecken und Kampagnen mit klarer Lichtführung.' },
 ]
-const focusAudienceCards = defaultAudienceCards.map((card, index) => {
-  const cmsCard = doc?.audienceCards?.[index]
-  return cmsCard
-    ? {
-        title: cmsText(cmsCard.title) || card.title,
-        text: cmsText(cmsCard.text) || card.text,
-      }
-    : card
-})
+// Auf der Hauptseite führt jede Zielgruppe zur passenden Unterseite.
+const parentAudienceLinks = [
+  '/motorrad-shooting-duesseldorf.html',
+  '/custom-bike-fotografie.html',
+  '/motorrad-verkaufsfotos-duesseldorf.html',
+  '/biker-portrait-duesseldorf.html',
+  '#anfrage',
+]
+const cmsAudienceCards = (doc?.audienceCards || [])
+  .map((card) => ({ title: cmsText(card?.title), text: cmsText(card?.text) }))
+  .filter((card) => card.title)
+const focusAudienceCards = (cmsAudienceCards.length ? cmsAudienceCards : defaultAudienceCards).map((card, index) => ({
+  ...card,
+  href: isParentPage && cmsAudienceCards.length ? parentAudienceLinks[index] : undefined,
+}))
 const focusRelatedLead = isParentPage || isKeywordPage
   ? keywordFocusCopy?.relatedLead || 'Neben Motorrädern entstehen auch Serien für Sportwagen, Klassiker und private Fahrzeuge, jeweils mit eigenem Bereich.'
   : 'Neben Motorrädern fotografiere ich auch Autos, Sportwagen und Oldtimer. Beispiele aus allen Bereichen zeigt das Portfolio.'
 
 const cleanDefaultModuleCards = [
-  { visualIndex: 3, title: 'Die ruhige Bildbühne', text: 'Bike pur: Proportionen, Linienführung und Haltung. Gesetztes Licht, klare Winkel, bereit für Header, Print und Werkstatt-Wand.' },
-  { visualIndex: 4, title: 'Tank, Motor, Felge, Lenker', text: 'Nahaufnahmen, die Material, Verarbeitung und Charakter ehrlich zeigen: für Custom-Doku, Händlerseiten und redaktionelle Strecken.' },
-  { visualIndex: 5, title: 'Mensch + Maschine, Haltung', text: 'Fahrer und Bike zusammen: Haltung, Helm, Hände am Lenker. Portrait-Logik trifft Maschine, gerne vor Ort oder am Werkstatttor.' },
-  { visualIndex: 6, title: 'On-the-go, Pan-Shots', text: 'Mitziehaufnahmen aus der Kurve, sauber gezogene Pan-Shots: Geschwindigkeit als Bild, nicht als Behauptung. Strecke nach Absprache.' },
-  { visualIndex: 7, title: 'Atmosphäre, Licht, Editorial', text: 'Bildserien mit Stimmung: Gegenlicht, Dämmerung, Werkhalle, Asphalt nach Regen. Editorial-Look für Magazin und Marken-Kampagne.' },
-  { visualIndex: 8, title: 'Reels, Story, 9:16-Cuts', text: 'Hochformat wird von Anfang an mitgeplant: eine Aufnahme, zwei Formate. Reels-, Story- und 9:16-Cuts direkt aus dem Set.' },
+  { title: 'Die ruhige Bildbühne', text: 'Bike pur: Proportionen, Linienführung und Haltung. Gesetztes Licht, klare Winkel, bereit für Header, Print und Werkstatt-Wand.' },
+  { title: 'Tank, Motor, Felge, Lenker', text: 'Nahaufnahmen, die Material, Verarbeitung und Charakter ehrlich zeigen: für Custom-Doku, Händlerseiten und redaktionelle Strecken.' },
+  { title: 'Mensch + Maschine, Haltung', text: 'Fahrer und Bike zusammen: Haltung, Helm, Hände am Lenker. Portrait-Logik trifft Maschine, gerne vor Ort oder am Werkstatttor.' },
+  { title: 'On-the-go, Pan-Shots', text: 'Mitziehaufnahmen aus der Kurve, sauber gezogene Pan-Shots: Geschwindigkeit als Bild, nicht als Behauptung. Strecke nach Absprache.' },
+  { title: 'Atmosphäre, Licht, Editorial', text: 'Bildserien mit Stimmung: Gegenlicht, Dämmerung, Werkhalle, Asphalt nach Regen. Editorial-Look für Magazin und Marken-Kampagne.' },
+  { title: 'Reels, Story, 9:16-Cuts', text: 'Hochformat wird von Anfang an mitgeplant: eine Aufnahme, zwei Formate. Reels-, Story- und 9:16-Cuts direkt aus dem Set.' },
 ]
 const moduleCards = cleanDefaultModuleCards.map((cleanCard, index) => {
   const cmsCard = doc?.shootingStyles?.[index]
@@ -245,7 +209,11 @@ const moduleCards = cleanDefaultModuleCards.map((cleanCard, index) => {
     ? { title: cmsText(cmsCard.title), text: cmsText(cmsCard.text) }
     : keywordFocusCopy?.cards?.[index]
 
-  return override ? { ...cleanCard, title: override.title || cleanCard.title, text: override.text || cleanCard.text } : cleanCard
+  return {
+    image: visuals.modules[index],
+    title: override?.title || cleanCard.title,
+    text: override?.text || cleanCard.text,
+  }
 })
 
 const allCityLinks = [
@@ -328,14 +296,13 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
   noIndex={Boolean(preview)}
   title={metaTitle}
   description={metaDescription}
-  ogImage={doc?.seo?.ogImage || visualSlots[0].full}
-  preloadImages={[
-    {
-      href: heroSlides[0].src,
-      imagesrcset: heroSlides[0].srcset,
-      imagesizes: heroSlides[0].srcset ? '100vw' : undefined,
-    },
-  ]}
+  ogImage={doc?.seo?.ogImage || visuals.ogImage}
+  preloadImages={heroSlides[0].mobile
+    ? [
+        { href: heroSlides[0].src, media: '(min-width: 901px)', fetchpriority: 'high' },
+        { href: heroSlides[0].mobile, media: '(max-width: 900px)', fetchpriority: 'high' },
+      ]
+    : [{ href: heroSlides[0].src, fetchpriority: 'high' }]}
   mobileCta={{
     secondaryHref: '#galerie',
     secondaryLabel: 'Galerie',
@@ -356,7 +323,7 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
     <section class="hero-mr" id="top" data-header-theme="dark" aria-label={heroLabel} {...tinaAttrs(heroPanelSource(0), 'image')}>
       <HeroMotion
         variant="pan"
-        slides={heroSlides.map((slide) => ({ src: slide.src, srcset: slide.srcset }))}
+        slides={heroSlides}
       />
       <div class="hm-veil" aria-hidden="true"></div>
 
@@ -380,53 +347,29 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
       </div>
     </section>
 
-    <section class="po" id="galerie" data-header-theme="dark" aria-label="Ausgewählte Motorrad-Arbeiten">
-      <div class="po-grid" id="poGrid">
+    <section class="po" id="galerie" data-header-theme="dark" data-theme="dark" aria-labelledby="galerie-title">
+      <div class="section-inner">
         <header class="po-head">
-          <h2 {...tinaAttrs(doc?.gallerySection, 'headline')}>{focusPortfolioHeadline}</h2>
+          <h2 id="galerie-title" {...tinaAttrs(doc?.gallerySection, 'headline')}>{focusPortfolioHeadline}</h2>
+          <a class="po-more" href="/portfolio/portfolio-auswahl-motorrad">Ganze Motorrad-Auswahl <span aria-hidden="true">→</span></a>
         </header>
-        <button type="button" class="po-tile t1" data-i="0" data-full={visualSlots[9].full} aria-label="Bild 1 vergrößern">
-          <picture>
-            {visualSlots[9].avifSrcset && <source type="image/avif" srcset={visualSlots[9].avifSrcset} sizes="(max-width:900px) 94vw, 58vw" />}
-            <img loading="eager" fetchpriority="low" src={visualSlots[9].mobile || visualSlots[9].src} srcset={slotSrcset(visualSlots[9])} sizes="(max-width:900px) 94vw, 58vw" data-full={visualSlots[9].full} alt={visualSlots[9].alt} width={visualSlots[9].width} height={visualSlots[9].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[0], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
-        <button type="button" class="po-tile t2" data-i="1" data-full={visualSlots[10].full} aria-label="Bild 2 vergrößern">
-          <picture>
-            {visualSlots[10].avifSrcset && <source type="image/avif" srcset={visualSlots[10].avifSrcset} sizes="(max-width:900px) 48vw, 33vw" />}
-            <img src={visualSlots[10].mobile || visualSlots[10].src} srcset={slotSrcset(visualSlots[10])} sizes="(max-width:900px) 48vw, 33vw" data-full={visualSlots[10].full} loading="eager" fetchpriority="low" alt={visualSlots[10].alt} width={visualSlots[10].width} height={visualSlots[10].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[1], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
-        <button type="button" class="po-tile t3" data-i="2" data-full={visualSlots[11].full} aria-label="Bild 3 vergrößern">
-          <picture>
-            {visualSlots[11].avifSrcset && <source type="image/avif" srcset={visualSlots[11].avifSrcset} sizes="(max-width:900px) 48vw, 33vw" />}
-            <img src={visualSlots[11].mobile || visualSlots[11].src} srcset={slotSrcset(visualSlots[11])} sizes="(max-width:900px) 48vw, 33vw" data-full={visualSlots[11].full} loading="eager" fetchpriority="low" alt={visualSlots[11].alt} width={visualSlots[11].width} height={visualSlots[11].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[2], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
-        <button type="button" class="po-tile t4" data-i="3" data-full={visualSlots[12].full} aria-label="Bild 4 vergrößern">
-          <picture>
-            {visualSlots[12].avifSrcset && <source type="image/avif" srcset={visualSlots[12].avifSrcset} sizes="(max-width:900px) 48vw, 33vw" />}
-            <img src={visualSlots[12].mobile || visualSlots[12].src} srcset={slotSrcset(visualSlots[12])} sizes="(max-width:900px) 48vw, 33vw" data-full={visualSlots[12].full} loading="eager" fetchpriority="low" alt={visualSlots[12].alt} width={visualSlots[12].width} height={visualSlots[12].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[3], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
-        <button type="button" class="po-tile t5" data-i="4" data-full={visualSlots[13].full} aria-label="Bild 5 vergrößern">
-          <picture>
-            {visualSlots[13].avifSrcset && <source type="image/avif" srcset={visualSlots[13].avifSrcset} sizes="(max-width:900px) 48vw, 33vw" />}
-            <img loading="lazy" src={visualSlots[13].mobile || visualSlots[13].src} srcset={slotSrcset(visualSlots[13])} sizes="(max-width:900px) 48vw, 33vw" data-full={visualSlots[13].full} alt={visualSlots[13].alt} width={visualSlots[13].width} height={visualSlots[13].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[4], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
-        <button type="button" class="po-tile t6" data-i="5" data-full={visualSlots[14].full} aria-label="Bild 6 vergrößern">
-          <picture>
-            {visualSlots[14].avifSrcset && <source type="image/avif" srcset={visualSlots[14].avifSrcset} sizes="(max-width:900px) 94vw, 33vw" />}
-            <img loading="lazy" src={visualSlots[14].mobile || visualSlots[14].src} srcset={slotSrcset(visualSlots[14])} sizes="(max-width:900px) 94vw, 33vw" data-full={visualSlots[14].full} alt={visualSlots[14].alt} width={visualSlots[14].width} height={visualSlots[14].height} decoding="async" {...tinaAttrs(doc?.portfolioTiles?.[5], 'image')} />
-          </picture>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        </button>
+        <div class="po-grid" id="poGrid">
+          {galleryTiles.map((tile, index) => (
+            <button type="button" class:list={['po-tile', tile.className]} data-i={index} data-full={tile.full} aria-label={`${tile.alt} vergrößern`}>
+              <img
+                src={tile.full}
+                srcset={tile.srcset || undefined}
+                sizes={tile.sizes}
+                alt={tile.alt}
+                width={tile.width}
+                height={tile.height}
+                loading="lazy"
+                decoding="async"
+                {...tinaAttrs(doc?.portfolioTiles?.[index], 'image')}
+              />
+            </button>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -436,88 +379,6 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
         <a href="#anfrage">Motorrad anfragen <span aria-hidden="true">→</span></a>
       </div>
     </div>
-
-    <section class="mk" data-header-theme="dark">
-      <div class="section-inner">
-        <div class="mk-head">
-          <h2><span {...tinaAttrs(doc?.focusSection, 'headline')}>{focusModuleHeadline}</span> <em {...tinaAttrs(doc?.focusSection, 'emphasis')}>{focusModuleEmphasis}</em></h2>
-        </div>
-        <div class="mk-grid">
-          <article class="mk-card">
-            <figure class="mk-img"><img src={visualSlots[3].mobile || visualSlots[3].src} srcset={slotSrcset(visualSlots[3])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" loading="lazy" alt={visualSlots[3].alt} width={visualSlots[3].width} height={visualSlots[3].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[0], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[0], 'title')}>{moduleCards[0].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[0], 'text')}>{moduleCards[0].text}</p>
-            </div>
-          </article>
-          <article class="mk-card">
-            <figure class="mk-img"><img loading="lazy" src={visualSlots[4].mobile || visualSlots[4].src} srcset={slotSrcset(visualSlots[4])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" alt={visualSlots[4].alt} width={visualSlots[4].width} height={visualSlots[4].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[1], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[1], 'title')}>{moduleCards[1].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[1], 'text')}>{moduleCards[1].text}</p>
-            </div>
-          </article>
-          <article class="mk-card">
-            <figure class="mk-img"><img src={visualSlots[5].mobile || visualSlots[5].src} srcset={slotSrcset(visualSlots[5])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" loading="lazy" alt={visualSlots[5].alt} width={visualSlots[5].width} height={visualSlots[5].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[2], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[2], 'title')}>{moduleCards[2].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[2], 'text')}>{moduleCards[2].text}</p>
-            </div>
-          </article>
-          <article class="mk-card">
-            <figure class="mk-img"><img src={visualSlots[6].mobile || visualSlots[6].src} srcset={slotSrcset(visualSlots[6])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" loading="lazy" alt={visualSlots[6].alt} width={visualSlots[6].width} height={visualSlots[6].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[3], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[3], 'title')}>{moduleCards[3].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[3], 'text')}>{moduleCards[3].text}</p>
-            </div>
-          </article>
-          <article class="mk-card">
-            <figure class="mk-img"><img loading="lazy" src={visualSlots[7].mobile || visualSlots[7].src} srcset={slotSrcset(visualSlots[7])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" alt={visualSlots[7].alt} width={visualSlots[7].width} height={visualSlots[7].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[4], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[4], 'title')}>{moduleCards[4].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[4], 'text')}>{moduleCards[4].text}</p>
-            </div>
-          </article>
-          <article class="mk-card">
-            <figure class="mk-img"><img loading="lazy" src={visualSlots[8].mobile || visualSlots[8].src} srcset={slotSrcset(visualSlots[8])} sizes="(max-width:900px) 82vw, (max-width:1180px) 47vw, 31vw" alt={visualSlots[8].alt} width={visualSlots[8].width} height={visualSlots[8].height} decoding="async" {...tinaAttrs(doc?.shootingStyles?.[5], 'image')} /></figure>
-            <div class="mk-text">
-              <h3 {...tinaAttrs(doc?.shootingStyles?.[5], 'title')}>{moduleCards[5].title}</h3>
-              <p {...tinaAttrs(doc?.shootingStyles?.[5], 'text')}>{moduleCards[5].text}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="fw" data-header-theme="light">
-      <div class="section-inner">
-        <div class="fw-head">
-          <h2 {...tinaAttrs(doc?.audienceSection, 'headline')}>{focusAudienceHeadline}</h2>
-        </div>
-        <div class="fw-grid">
-          {focusAudienceCards.map((card, index) => (
-            <article class="fw-card">
-              <strong {...tinaAttrs(doc?.audienceCards?.[index], 'title')}>{card.title}</strong>
-              <p {...tinaAttrs(doc?.audienceCards?.[index], 'text')}>{card.text}</p>
-            </article>
-          ))}
-        </div>
-
-      </div>
-    </section>
-
-    <NativeVehiclePillarBlueprint discipline="motorrad" scopeLabel={!isParentPage && !isKeywordPage ? scope.label : 'NRW'} />
-
-    <ContactSlot
-      id="anfrage"
-      data-contact-section
-      data-header-theme="light"
-      data-contact-subject={contactSubject}
-      data-contact-headline={contactHeadline}
-      data-contact-lead={contactLead}
-    />
-
-    <NativeFamilyJournalLinks clusters={['motorcycle']} familyHref={defaultLegacyFile} scopeLabel={scope.label} />
 
     <section class="st" data-header-theme="light">
       <div class="section-inner">
@@ -533,6 +394,88 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
         </div>
       </div>
     </section>
+
+    <section class="mk" data-header-theme="dark" data-theme="dark" aria-labelledby="bildtypen-title">
+      <div class="section-inner">
+        <h2 class="mk-title" id="bildtypen-title"><span {...tinaAttrs(doc?.focusSection, 'headline')}>{focusModuleHeadline}</span> <em {...tinaAttrs(doc?.focusSection, 'emphasis')}>{focusModuleEmphasis}</em></h2>
+        <div class="mk-grid">
+          {moduleCards.map((card, index) => (
+            <article class:list={['mk-item', index < 2 ? 'mk-item--lead' : 'mk-item--small']}>
+              <figure class="mk-img">
+                <img
+                  src={card.image.full}
+                  srcset={card.image.srcset || undefined}
+                  sizes={index < 2 ? '(max-width:900px) 100vw, 60vw' : '(max-width:900px) 50vw, 24vw'}
+                  alt={card.image.alt}
+                  width={card.image.width}
+                  height={card.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  {...tinaAttrs(doc?.shootingStyles?.[index], 'image')}
+                />
+              </figure>
+              <div class="mk-text">
+                <h3 {...tinaAttrs(doc?.shootingStyles?.[index], 'title')}>{card.title}</h3>
+                <p {...tinaAttrs(doc?.shootingStyles?.[index], 'text')}>{card.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="fw" data-header-theme="light" data-theme="light" aria-labelledby="zielgruppen-title">
+      <div class="section-inner">
+        <h2 class="fw-title" id="zielgruppen-title" {...tinaAttrs(doc?.audienceSection, 'headline')}>{focusAudienceHeadline}</h2>
+        <div class="fw-grid" data-count={focusAudienceCards.length}>
+          {focusAudienceCards.map((card, index) => {
+            const Tag = card.href ? 'a' : 'div'
+            return (
+              <Tag class="fw-item" href={card.href}>
+                <h3 {...tinaAttrs(doc?.audienceCards?.[index], 'title')}>{card.title}</h3>
+                <p {...tinaAttrs(doc?.audienceCards?.[index], 'text')}>{card.text}</p>
+                {card.href && <span class="fw-arrow" aria-hidden="true">→</span>}
+              </Tag>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+
+    {shootLead && (
+      <section class="sf" data-header-theme="dark" data-theme="dark" aria-labelledby="custom-shooting-title">
+        <figure class="sf-lead">
+          <img src={shootLead.full} srcset={shootLead.srcset} sizes="(max-width:900px) 100vw, 64vw" alt={shootLead.alt} width={shootLead.width} height={shootLead.height} loading="lazy" decoding="async" />
+        </figure>
+        <div class="sf-story">
+          <h2 id="custom-shooting-title">Fat Boy im <em>Medienhafen.</em></h2>
+          <p>Eine umgebaute Harley-Davidson in Kupfer und Dunkelrot, fotografiert an einem Dezembernachmittag in Düsseldorf. Die farbigen Bilder entstanden vor einer Graffitiwand, die ruhigen am Hafen, vor den beleuchteten Fenstern der Hafenspitze.</p>
+          <p>Bei einem Umbau zählen die kleinen Teile mit: die Naht auf der Sitzbank, die kupfernen Kanten der Felgen, der hohe Lenker. Darum gehören Nahaufnahmen von Anfang an zur Serie.</p>
+          <div class="sf-details">
+            {shootDetails.map((image) => (
+              <img src={image.full} srcset={image.srcset} sizes="(max-width:900px) 46vw, 15vw" alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <p class="sf-links">
+            <a href="#anfrage">Ähnliches Shooting anfragen</a>
+            {legacyFile !== 'custom-bike-fotografie.html' && <a href="/custom-bike-fotografie.html">Mehr zur Custom-Bike-Fotografie</a>}
+          </p>
+        </div>
+      </section>
+    )}
+
+    <NativeVehiclePillarBlueprint discipline="motorrad" scopeLabel={!isParentPage && !isKeywordPage ? scope.label : 'NRW'} />
+
+    <ContactSlot
+      id="anfrage"
+      data-contact-section
+      data-header-theme="light"
+      data-contact-subject={contactSubject}
+      data-contact-headline={contactHeadline}
+      data-contact-lead={contactLead}
+    />
+
+    <NativeFamilyJournalLinks clusters={['motorcycle']} familyHref={defaultLegacyFile} scopeLabel={scope.label} />
 
     <NativeFamilyFaq faq={faqItems} pageUrl={`https://matthiasramahi.de/${legacyFile}`} theme="dark" />
 
@@ -574,7 +517,7 @@ const heroLeadField = heroTextSource === doc?.heroSlides?.[0] ? 'lead' : 'intro'
             <div class="content"><div><strong>Videografie</strong></div><span class="arrow">→</span></div>
           </a>
           <a class="rl-card" href="/portfolio/portfolio-auswahl-motorrad">
-            <img loading="lazy" src="/assets/optimized/assets-photos-motorrad-720.webp" alt="Kuratierte Motorrad-Auswahl" width="720" height="1080" decoding="async" />
+            <img loading="lazy" src="/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp" alt="Kuratierte Motorrad-Auswahl" width="760" height="1140" decoding="async" />
             <div class="overlay"></div>
             <div class="content"><div><strong>Motorrad-Auswahl</strong></div><span class="arrow">→</span></div>
           </a>

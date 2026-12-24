@@ -28,6 +28,8 @@ export type PhotographyTopic = {
   href: string
   linkLabel: string
   image: string
+  /** Eigenes Querformat für den Hero der Übersicht, sonst wird `image` genutzt. */
+  heroImage?: string
   alt: string
   width: number
   height: number
@@ -316,13 +318,13 @@ export const homeChapters: HomeChapter[] = [
   {
     title: 'Motorrad',
     href: '/motorrad-fotografie-duesseldorf.html',
-    image: '/assets/optimized/assets-photos-motorrad-720.webp',
+    image: '/assets/optimized/motorrad-custom-fat-boy-hafenspitze-front-dsc4220-960.webp',
     srcset:
-      '/assets/optimized/assets-photos-motorrad-480.webp 480w, /assets/optimized/assets-photos-motorrad-720.webp 720w, /assets/optimized/assets-photos-motorrad-960.webp 960w',
+      '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-480.webp 480w, /assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-front-dsc4220-760.webp 760w, /assets/optimized/motorrad-custom-fat-boy-hafenspitze-front-dsc4220-960.webp 960w',
     sizes: homeChapterSizes,
-    alt: 'Motorradfotografie',
-    width: 1707,
-    height: 2560,
+    alt: 'Custom Harley-Davidson vor der Hafenspitze in Düsseldorf',
+    width: 1280,
+    height: 1920,
     meta: 'Manufaktur · Bewegung',
   },
   {
@@ -728,10 +730,11 @@ export const photographyTopics: PhotographyTopic[] = [
     text: 'Motorräder funktionieren über Haltung, Mechanik und Silhouette. Die Serie kann Maschine, Details, Fahrer und Werkstattbezug verbinden: stärker als ein einzelnes Verkaufsfoto.',
     href: '/motorrad-fotografie.html',
     linkLabel: 'Zur Motorrad Fotografie →',
-    image: '/assets/optimized/assets-photos-motorrad-720.webp',
-    alt: 'Motorrad mit dunkler Location-Atmosphäre',
-    width: 720,
-    height: 1080,
+    image: '/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500.webp',
+    heroImage: '/assets/optimized/motorrad-custom-fat-boy-graffiti-front-dsc3453-2560.webp',
+    alt: 'Custom Fat Boy, schräg von vorn vor einer Graffitiwand',
+    width: 1280,
+    height: 1920,
     className: 'topic--motorrad',
   },
   {

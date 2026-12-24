@@ -29,6 +29,17 @@
       "secondaryHref": "/portfolio.html"
     },
     {
+      "image": "/assets/optimized/motorrad-custom-fat-boy-graffiti-front-dsc3453-2560.webp",
+      "headlineLine1": "Motorrad.",
+      "headlineLine2": "Mechanik.",
+      "lead": "Custom Bikes, Sportmaschinen und Fahrer: Gesamtansicht, Detail und Licht als zusammenhängende Serie.",
+      "durationSec": 7,
+      "primaryLabel": "Projekt anfragen",
+      "primaryHref": "#anfrage",
+      "secondaryLabel": "Portfolio ansehen",
+      "secondaryHref": "/portfolio.html"
+    },
+    {
       "image": "/uploads/payload/_DSC8110.webp",
       "headlineLine1": "Material.",
       "headlineLine2": "Geschichte.",
@@ -131,7 +142,7 @@
         "href": "/oldtimer-fotografie.html"
       },
       {
-        "image": "/uploads/payload/assets-photos-motorrad-1920.webp",
+        "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp",
         "title": "Motorrad.",
         "emphasis": "Fotografie.",
         "text": "Motorräder leben von Haltung, Mechanik und Silhouette. Eine Serie kann Maschine, Details, Fahrer und Werkstatt verbinden und erzählt mehr als ein einzelnes Verkaufsfoto.",
@@ -239,8 +250,8 @@
       "layout": "single-large",
       "items": [
         {
-          "image": "/uploads/payload/assets-photos-motorrad-1920.webp",
-          "caption": "Motorrad mit dunkler Location-Atmosphäre",
+          "image": "/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp",
+          "caption": "Custom Harley-Davidson vor einem warm beleuchteten Eingang",
           "cropIntent": "auto"
         }
       ],

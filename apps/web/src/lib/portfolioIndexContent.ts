@@ -50,7 +50,7 @@ export const portfolioHeroSlidesFallback = [
     secondaryLabel: 'Anfragen',
   },
   {
-    image: '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp',
+    image: '/assets/optimized/motorrad-custom-fat-boy-graffiti-schraeg-dsc3485-2560.webp',
     titleLines: ['Motorrad', 'Mechanik'],
     lead: 'Maschine, Haltung und Details für konzentrierte Editorial- und Verkaufsbilder.',
     primaryHref: '#moto',
@@ -198,7 +198,8 @@ export const portfolioSpreads: PortfolioSpread[] = [
     portfolioLinkLabel: 'Motorrad-Auswahl ansehen →',
     theme: 'light',
     photos: [
-      photo('KTM Duke im Detail, Lenker, Gabel und Scheinwerfer', '/assets/optimized/assets-photos-motorrad-duke-1920.webp', '/assets/optimized/assets-photos-motorrad-duke-720.webp', 720, 1280),
+      photo('Custom Fat Boy, schräg von vorn vor einer Graffitiwand', '/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp', 760, 1140),
+      photo('Hinterrad, Auspuff und Tank einer Custom Fat Boy', '/assets/portfolio/motorrad-custom-fat-boy-heck-graffiti-dsc3972.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-graffiti-dsc3972-760.webp', 760, 507),
       photo(
         'Kawasaki Ninja in der Dämmerung, Straße mit Lichtern',
         '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp',
@@ -206,8 +207,7 @@ export const portfolioSpreads: PortfolioSpread[] = [
         720,
         1080,
       ),
-      photo('Motorrad-Detailaufnahme, Front und Mechanik im Abendlicht', '/assets/optimized/assets-portfolio-dsc6982-1920.webp', '/assets/portfolio/thumbs/_DSC6982.webp', 720, 1080),
-      photo('Sonnenuntergang über der Bucht, Landzunge im Gegenlicht', '/assets/optimized/assets-portfolio-dsc8032-1920.webp', '/assets/portfolio/thumbs/_DSC8032.webp', 720, 900),
+      photo('Custom Fat Boy im Profil vor einem warm beleuchteten Eingang', '/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-lobby-dsc4389-2-760.webp', 760, 507),
     ],
   },
   {
@@ -273,10 +273,11 @@ export const portfolioArchivePhotos: PortfolioPhoto[] = [
   photo('Brabus GLE Coupé von vorn, Abendhimmel über dem Industriegelände', '/assets/optimized/assets-portfolio-dsc2876-generase-1-1920.webp', '/assets/portfolio/thumbs/_DSC2876_genErase (1).webp', 720, 480, true),
   photo('BMW M4 in der Seitenansicht, Gastanks im Abendlicht', '/assets/optimized/assets-portfolio-dsc2861-1-1920.webp', '/assets/portfolio/thumbs/_DSC2861 (1).webp', 720, 480, true),
   photo('BMW M4, Front und Scheinwerfer vor Abendhimmel', '/assets/optimized/assets-portfolio-dsc2788-1-1920.webp', '/assets/portfolio/thumbs/_DSC2788 (1).webp', 720, 1080, true),
-  photo('Kawasaki Ninja in der Dämmerung, Straße mit Lichtern', '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', 720, 1080, true),
-  photo('KTM Duke im Detail, Lenker, Gabel und Scheinwerfer', '/assets/optimized/assets-photos-motorrad-duke-1920.webp', '/assets/optimized/assets-photos-motorrad-duke-720.webp', 720, 1280),
+  photo('Custom Fat Boy, schräg von vorn vor einer Graffitiwand', '/assets/portfolio/motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-graffiti-front-hochformat-dsc3500-760.webp', 760, 1140, true),
+  photo('Tank, Motor und Lenker einer Custom Fat Boy vor warmem Licht', '/assets/portfolio/motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-tank-warmlicht-dsc4399-2-760.webp', 760, 950),
   photo('Kawasaki Ninja auf abendlicher Straße, Motorradfotografie', '/assets/optimized/assets-photos-motorrad-ninja-road-1920.webp', '/assets/optimized/assets-photos-motorrad-ninja-road-720.webp', 720, 1080),
-  photo('Motorrad-Detailaufnahme, Front, Gabel und Mechanik', '/assets/optimized/assets-portfolio-dsc6982-1920.webp', '/assets/portfolio/thumbs/_DSC6982.webp', 720, 1080),
+  photo('Custom Harley-Davidson vor der erleuchteten Hafenspitze in Düsseldorf', '/assets/portfolio/motorrad-custom-fat-boy-hafenspitze-tief-dsc4026.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-hafenspitze-tief-dsc4026-760.webp', 760, 507),
+  photo('Custom Harley-Davidson schräg von hinten vor einer Glasfassade', '/assets/portfolio/motorrad-custom-fat-boy-heck-glasfassade-dsc4287.webp', '/assets/optimized/grid/portfolio-motorrad-custom-fat-boy-heck-glasfassade-dsc4287-760.webp', 760, 507),
   photo('Sonnenuntergang über der Bucht, Landzunge im Gegenlicht', '/assets/optimized/assets-portfolio-dsc8032-1920.webp', '/assets/portfolio/thumbs/_DSC8032.webp', 720, 900),
   photo('Blick ins Cockpit eines Hypersportwagens, Lenkrad im Neonlicht', '/assets/optimized/assets-portfolio-dsc3908-1920.webp', '/assets/portfolio/thumbs/_DSC3908.webp', 720, 480),
   photo('Supersportwagen Frontansicht im Messelicht', '/assets/optimized/assets-portfolio-dsc3878-1920.webp', '/assets/portfolio/thumbs/_DSC3878.webp', 720, 480),

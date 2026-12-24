@@ -137,7 +137,7 @@ const overviewTitleLines = isRootPhotographyOverview
   : splitCmsHeroTitleLines(doc?.targetKeyword || doc?.title || doc?.seo?.focusKeyword, [...meta.heroLines])
 
 const overviewHeroSlides = topics.map((topic, index) => ({
-  image: topic.image,
+  image: ('heroImage' in topic && topic.heroImage) || topic.image,
   titleLines: overviewTitleLines,
   lead: index === 0 ? doc?.intro || meta.intro : topic.text,
   primaryHref: '#anfrage',

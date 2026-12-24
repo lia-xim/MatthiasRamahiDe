@@ -89,6 +89,31 @@
              linear-gradient(90deg, rgba(2,3,6,.45) 0%, rgba(2,3,6,0) 62%);
 }
 
+/* Freies Motiv (siehe freeSubjects in HeroMotion.astro): Bild ohne Überbreite,
+   Text oben links über der ruhigen Bildfläche, Verlauf zurückgenommen. */
+.hm--pan .hm-slide--free .hm-img{ width:100%; object-position:center 88%; transform-origin:60% 80%; }
+.hm--pan .hm-slide--free.is-active .hm-img{ animation:hmPush calc(var(--hm-d) + 2s) linear both; }
+@keyframes hmPush{ from{ transform:scale(1); } to{ transform:scale(1.025); } }
+.hero .hero-stage{ transition:opacity .4s ease, visibility 0s; }
+.hero.is-hm-shifting .hero-stage{ opacity:0; visibility:hidden; transition:opacity .4s ease, visibility 0s linear .4s; }
+.hero::before,.hero::after{ transition:opacity .9s ease; }
+@media (min-width:601px){
+  .hero.is-hm-free::before{ opacity:.4; }
+  .hero.is-hm-free::after{ opacity:0; }
+  .hero.is-hm-free .hero-grid{ align-self:start; }
+  .hero.is-hm-free .hero-stage{ margin-top:calc(clamp(84px, 11svh, 124px) - clamp(120px, 14vw, 180px)); }
+  .hero.is-hm-free .hero-title{ font-size:clamp(38px, 5.1vw, 98px) !important; }
+  .hero.is-hm-free .hero-lead{ max-width:min(42vw, 34rem); margin-top:14px; }
+  .hero.is-hm-free .hero-actions{ width:auto; margin-top:20px; }
+  .hero.is-hm-free .hero-actions .btn{ flex:0 0 auto; }
+}
+@media (min-width:601px) and (max-width:900px){
+  .hero.is-hm-free .hero-stage{ margin-top:0; }
+}
+@media (max-width:600px){
+  .hm--pan .hm-slide--free .hm-img{ object-position:center top; }
+}
+
 /* Nur ein Bild: dauerhaft langsame Kamerafahrt hin und her */
 .hm--pan[data-hm-single] .hm-slide.is-active .hm-img{ animation:hmDriftLoop 26s ease-in-out infinite alternate; }
 @keyframes hmDriftLoop{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-8%,0,0); } }
