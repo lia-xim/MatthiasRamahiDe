@@ -14,13 +14,15 @@
      verschluckt; 2,5s-Cap.
    ===================================================================== */
 
+import { websiteId } from './website'
+
 function env(name: string, fallback = '') {
   const value = (import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name]
   return value || fallback
 }
 
 const UMAMI_HOST = env('UMAMI_HOST', 'https://analytics.crawlfoundry.com').replace(/\/+$/, '')
-const UMAMI_WEBSITE_ID = env('UMAMI_WEBSITE_ID', '56ef8f9e-2547-4ac0-a7b7-6a6ea3ad6e01')
+const UMAMI_WEBSITE_ID = env('UMAMI_WEBSITE_ID', websiteId)
 const TRACKED_HOSTS = env('UMAMI_TRACKED_HOSTS', 'matthiasramahi.de,www.matthiasramahi.de')
   .split(',')
   .map((host) => host.trim().toLowerCase())

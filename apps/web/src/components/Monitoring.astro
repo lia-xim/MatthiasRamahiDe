@@ -1,0 +1,13 @@
+---
+import { websiteId } from '../lib/analytics/website'
+---
+<!-- One collector for both layouts. The two public challenges belong to separate installations. -->
+<script
+  is:inline
+  defer
+  src="https://app.crawlfoundry.com/api/website-analytics/script"
+  data-website-id={websiteId}
+  data-cf-host="matthiasramahi.de"
+  data-crawl-foundry-verification="3e2819766590ea695e446e3a7491e6debdc0f1d79357880995530c3fee7978f7"
+  data-cf-audit-verification="a4bd173b29ac083a0af7251a6704db37483c70a187954820df37dbe1fb617079"
+></script>

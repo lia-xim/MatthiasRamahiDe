@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
+import Monitoring from '../components/Monitoring.astro'
 import SiteChromeFooter from '../components/SiteChromeFooter.astro'
 import SiteChromeHeader from '../components/SiteChromeHeader.astro'
 import { getAdoptedPageChrome, mergeAssetLists } from '../lib/adoptedPageChrome'
@@ -349,8 +350,7 @@ async function readPublicAsset(href: string) {
     )}
     <link rel="stylesheet" href={versionStaticAssetUrl('/assets/site-readability.css')} />
     {jsonLdItems.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
-    <!-- Crawl Foundry Monitoring (cookielos). Nicht entfernen: Grundlage der SEO-Messung. -->
-    <script is:inline defer src="https://app.crawlfoundry.com/api/website-analytics/script" data-website-id="d13ab584-b460-4b84-a6ca-a9e412156aeb" data-cf-host="matthiasramahi.de" data-crawl-foundry-verification="3e2819766590ea695e446e3a7491e6debdc0f1d79357880995530c3fee7978f7"></script>
+    <Monitoring />
     <style>.mr-skip{position:fixed;left:12px;top:12px;z-index:1000;padding:12px 18px;background:#f3f5ef;color:#0a0c11;font:600 14px/1.2 'MR Sans',Arial,sans-serif;text-decoration:none;outline:2px solid #cf392e;outline-offset:2px;transform:translateY(-200%)}.mr-skip:focus{transform:none}#mr-content:focus{outline:none}</style>
   </head>
   <body
