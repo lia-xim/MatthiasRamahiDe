@@ -1,4 +1,5 @@
-import { versionStaticAssetSrcset, versionStaticAssetUrl } from '../lib/cache'
+import { versionStaticAssetUrl } from '../lib/cache'
+import { toPublicMediaUrl } from '../lib/payload'
 
 /**
  * Bildsätze für die Motorrad-Seiten.
@@ -392,10 +393,19 @@ const sets: Record<string, MotorradVisualSet> = {
   },
 }
 
+/** /uploads/ liegt nicht im Repo: Online kommen diese Dateien vom Medienserver. */
+const publicUrl = (path: string) => (path.startsWith('/uploads/') ? toPublicMediaUrl(path) : versionStaticAssetUrl(path))
+
 const versioned = (item: MotorradVisual): MotorradVisual => ({
   ...item,
-  full: versionStaticAssetUrl(item.full),
-  srcset: versionStaticAssetSrcset(item.srcset) || '',
+  full: publicUrl(item.full),
+  srcset: item.srcset
+    .split(', ')
+    .map((candidate) => {
+      const [path, width] = candidate.split(' ')
+      return `${publicUrl(path)} ${width}`
+    })
+    .join(', '),
 })
 
 const cleanPath = (value: string) => value.split('?')[0]
@@ -414,7 +424,7 @@ const resolve = (override: unknown, key: MotorradVisualKey): MotorradVisual => {
     const raw = override.trim()
     const known = registered(raw)
     if (known) return versioned(known)
-    return { ...versioned(visuals[key]), alt: 'Motorradaufnahme von Matthias Ramahi', full: versionStaticAssetUrl(raw), srcset: '' }
+    return { ...versioned(visuals[key]), alt: 'Motorradaufnahme von Matthias Ramahi', full: publicUrl(raw), srcset: '' }
   }
   return versioned(visuals[key])
 }
@@ -437,7 +447,7 @@ export function motorradVisualsFor(legacyFile: string, overrides: Overrides = {}
     : set.hero.map((key) => ({ src: heroes[key].src, mobile: heroes[key].mobile as string | undefined }))
 
   return {
-    hero: heroSource,
+    hero: heroSource.map(({ src, mobile }) => ({ src: publicUrl(src), mobile: mobile && publicUrl(mobile) })),
     ogImage: heroOverrides[0] || visuals[heroes[set.hero[0]].visual].full,
     gallery: set.gallery.map((key, index) => resolve(overrides.gallery?.[index], key)),
     modules: set.modules.map((key, index) => resolve(overrides.modules?.[index], key)),
